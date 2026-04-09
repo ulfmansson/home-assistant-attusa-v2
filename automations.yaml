@@ -1,0 +1,189 @@
+- id: '1761555970776'
+  alias: Vintertält temperatur låg
+  description: ''
+  triggers:
+  - type: temperature
+    device_id: 095049bf7db3f6b192d08d788c5115d4
+    entity_id: f18c35213352d203663eb08a878200b9
+    domain: sensor
+    trigger: device
+    below: 5
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: scene.vintertalt_varme_pa
+  mode: single
+- id: '1761556033704'
+  alias: Vintertält - temperatur hög
+  description: ''
+  triggers:
+  - type: temperature
+    device_id: 095049bf7db3f6b192d08d788c5115d4
+    entity_id: f18c35213352d203663eb08a878200b9
+    domain: sensor
+    trigger: device
+    above: 8
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: scene.vintertalt_varme_av
+  mode: single
+- id: '1766519109183'
+  alias: Låg temperatur - larm
+  description: ''
+  triggers:
+  - type: temperature
+    device_id: 095049bf7db3f6b192d08d788c5115d4
+    entity_id: f18c35213352d203663eb08a878200b9
+    domain: sensor
+    trigger: device
+    below: 2
+  conditions: []
+  actions:
+  - action: notify.pushover
+    metadata: {}
+    data:
+      message: Temperaturen är {{ states('sensor.shellyhtg3_e4b3233285d0_temperature')}}
+      title: Låg temperatur i vintertält
+  mode: single
+- id: '1767976890731'
+  alias: Byggfläkt tappat kontakt
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.shellyoutdoorsg3_e4b063db7b90
+    to:
+    - unavailable
+  conditions: []
+  actions:
+  - action: notify.pushover
+    metadata: {}
+    data:
+      message: Byggfläkt tappat kontakt
+  mode: single
+- id: '1768723579668'
+  alias: Larm - låg temperatur i salen
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - climate.salen
+    below: 12.6
+    attribute: current_temperature
+  conditions: []
+  actions:
+  - action: notify.pushover
+    metadata: {}
+    data:
+      message: Temperatur är låg i Salen {{ states('climate.salen')}}
+  mode: single
+- id: '1768724393766'
+  alias: Larm - Låg temperatur i badrum
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.multisensor_6_air_temperature_2
+    below: 10
+  conditions: []
+  actions:
+  - action: notify.pushover
+    metadata: {}
+    data:
+      message: Temperatur är låg i gamla badrummet {{ states('sensor.multisensor_6_air_temperature_2')}}
+  mode: single
+- id: '1768724488030'
+  alias: Larm - låg temperatur kök
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - climate.shellyblutrv_f8447732496c
+    below: 10
+    attribute: current_temperature
+  conditions: []
+  actions:
+  - action: notify.pushover
+    metadata: {}
+    data:
+      message: Temperatur är låg i köket {{ states('sensor.shellyblutrv_f844772d7081')}}
+  mode: single
+- id: '1768724719260'
+  alias: Larm - låg temperatur i pool
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.ulf_mansson_pool_temperature
+    below: 2
+    attribute: current_temperature
+  conditions: []
+  actions:
+  - action: notify.pushover
+    metadata: {}
+    data:
+      message: Temperatur är låg i pool {{ states('sensor.ulf_mansson_pool_temperature')}}
+  mode: single
+- id: '1769260852188'
+  alias: New automation
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.ronnebrodsvagen_113_electricity_price
+    below: 1
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.ulf_mansson_pool_temperature
+    below: 2.5
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      entity_id: switch.smart_implant_6
+    data: {}
+  mode: single
+- id: '1769315745932'
+  alias: 'Vintertält låg temperatur notifiering '
+  description: ''
+  triggers:
+  - type: temperature
+    device_id: 095049bf7db3f6b192d08d788c5115d4
+    entity_id: f18c35213352d203663eb08a878200b9
+    domain: sensor
+    trigger: device
+    below: 3
+  conditions: []
+  actions:
+  - action: notify.pushover
+    metadata: {}
+    data:
+      message: Temperaturen är {{ states('sensor.shellyhtg3_e4b3233285d0_temperature')}}
+      title: Låg temperatur i vintertält
+  mode: single
+- id: '1770310270922'
+  alias: Poolvärme av
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.ronnebrodsvagen_113_electricity_price
+    above: 1
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.ulf_mansson_pool_temperature
+    below: 2.5
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.smart_implant_6
+    data: {}
+  mode: single

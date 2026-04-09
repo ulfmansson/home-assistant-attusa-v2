@@ -1,0 +1,580 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Echipamentul este deja configurat",
+      "already_in_progress": "Procesul de configurare este deja în progres",
+      "no_devices_found": "Nu pot găsi niciun dispozitiv",
+      "no_devices_found_in_account": "În cont nu există dispozitive",
+      "bluetooth_and_account_mismatch": "Bluetooth dispozitiv nu a fost găsit în cont",
+      "no_longer_present": "Echipamentul nu mai este prezent",
+      "not_supported": "Dispozitivul nu este suportat",
+      "reconfigure_successful": "Reconfigurare reușită"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Configurație{name}",
+        "data": {
+          "stay_connected_bluetooth": "Mențineți bluetooth-ul conectat"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "use_wifi": "Folosește Wi-Fi",
+          "account_name": "Email sau număr de cont Mammotion",
+          "password": "Parola contului Mammotion"
+        }
+      },
+      "user": {
+        "data": {
+          "address": "Dispozitiv",
+          "stay_connected_bluetooth": "Păstrează Bluetooth conectat"
+        },
+        "description": "Selectați mașina de tuns iarba"
+      },
+      "wifi": {
+        "data": {
+          "use_wifi": "Folosește Wi-Fi (debifează și trimite pentru a folosi Bluetooth)",
+          "account_name": "Email sau număr de cont Mammotion",
+          "password": "Parola contului Mammotion"
+        },
+        "title": "Conectează-te la Wi-Fi",
+        "description": "Introdu adresa de email sau id-ul contului Mammotion și parola"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "title": "Actualizarea configurației",
+          "stay_connected_bluetooth": "Mențineți bluetooth-ul conectat"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "error_1_message": {
+        "name": "Last error"
+      },
+      "error_1_time": {
+        "name": "Last error time"
+      },
+      "error_1_code": {
+        "name": "Last error code"
+      },
+      "battery_percent": {
+        "name": "Acumulator"
+      },
+      "ble_rssi": {
+        "name": "BLE RSSI"
+      },
+      "camera_brightness": {
+        "name": "Luminozitatea camerei"
+      },
+      "wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      },
+      "mnet_rssi": {
+        "name": "Calitatea semnalului mobil"
+      },
+      "connect_type": {
+        "name": "Conexiune"
+      },
+      "gps_stars": {
+        "name": "Sateliți (Robot)"
+      },
+      "blade_height": {
+        "name": "Înălțimea lamelor"
+      },
+      "area": {
+        "name": "Suprafață"
+      },
+      "mowing_speed": {
+        "name": "Viteza de tundere"
+      },
+      "progress": {
+        "name": "Progres"
+      },
+      "total_time": {
+        "name": "Durata totală"
+      },
+      "elapsed_time": {
+        "name": "Timpul scurs"
+      },
+      "left_time": {
+        "name": "Timpul rămas"
+      },
+      "l1_satellites": {
+        "name": "Sateliți L1 (vedere în comun)"
+      },
+      "l2_satellites": {
+        "name": "Sateliți L2 (vedere în comun)"
+      },
+      "position_mode": {
+        "name": "Poziția RTK"
+      },
+      "position_type": {
+        "name": "Tipul de poziționare a dispozitivului",
+        "state": {
+          "AREA_BORDER_ON": "At perimeter",
+          "AREA_INSIDE": "Inside area",
+          "AREA_OUT": "Outside area",
+          "CHANNEL_AREA_OVERLAP": "Path area overlap",
+          "CHANNEL_ON": "On path",
+          "CHARGE_ON": "At charging station",
+          "DUMPING_AREA_INSIDE": "In dump area",
+          "DUMPING_OUTSIDE": "Outside dump area",
+          "ABNORMAL_POSITIONING": "Position error",
+          "NO_AREAS": "No areas defined",
+          "OBS_ON": "At obstacle",
+          "TURN_AREA_INSIDE": "In turn area",
+          "VIRTUAL_INSIDE": "In virtual area"
+        }
+      },
+      "activity_mode": {
+        "name": "Tipul de activitate",
+        "state": {
+          "MODE_NOT_ACTIVE": "Not active",
+          "MODE_ONLINE": "Online",
+          "MODE_OFFLINE": "Offline",
+          "MODE_DISABLE": "Disabled",
+          "MODE_INITIALIZATION": "Initializing",
+          "MODE_READY": "Ready",
+          "MODE_WORKING": "Working",
+          "MODE_RETURNING": "Returning",
+          "MODE_CHARGING": "Charging",
+          "MODE_UPDATING": "Updating",
+          "MODE_LOCK": "Locked",
+          "MODE_PAUSE": "Paused",
+          "MODE_MANUAL_MOWING": "Manual mowing",
+          "MODE_UPDATE_SUCCESS": "Update successful",
+          "MODE_OTA_UPGRADE_FAIL": "Update failed",
+          "MODE_JOB_DRAW": "Drawing job",
+          "MODE_OBSTACLE_DRAW": "Drawing obstacles",
+          "MODE_CHANNEL_DRAW": "Drawing channel",
+          "MODE_ERASER_DRAW": "Drawing eraser",
+          "MODE_EDIT_BOUNDARY": "Editing boundary",
+          "MODE_LOCATION_ERROR": "Location error",
+          "MODE_BOUNDARY_JUMP": "Boundary crossed",
+          "MODE_CHARGING_PAUSE": "Charging paused"
+        }
+      },
+      "work_area": {
+        "name": "Zona de lucru tip de hașură"
+      },
+      "maintenance_distance": {
+        "name": "Kilometraj total"
+      },
+      "maintenance_work_time": {
+        "name": "Durata sarcinii"
+      },
+      "maintenance_bat_cycles": {
+        "name": "Cicluri baterie",
+        "unit_of_measurement": "cycles"
+      },
+      "non_work_hours": {
+        "name": "Non-work hours"
+      },
+      "rtk_lora": {
+        "name": "LoRa version"
+      },
+      "rtk_latitude": {
+        "name": "Latitude"
+      },
+      "rtk_longitude": {
+        "name": "Longitude"
+      },
+      "rtk_wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      }
+    },
+    "button": {
+      "start_map_sync": {
+        "name": "Sincronizați harta"
+      },
+      "start_schedule_sync": {
+        "name": "Synchronize schedules"
+      },
+      "join_webrtc": {
+        "name": "Start camera on mower"
+      },
+      "resync_rtk_dock": {
+        "name": "Sincronizați RTK și docul"
+      },
+      "release_from_dock": {
+        "name": "Detașare"
+      },
+      "emergency_nudge_forward": {
+        "name": "Un impuls de urgență înainte"
+      },
+      "emergency_nudge_left": {
+        "name": "Un impuls de urgență la stânga"
+      },
+      "emergency_nudge_right": {
+        "name": "Un impuls de urgență la dreapta"
+      },
+      "emergency_nudge_back": {
+        "name": "Un impuls de urgență înapoi"
+      },
+      "cancel_task": {
+        "name": "Anulează sarcina curentă"
+      },
+      "clear_all_mapdata": {
+        "name": "Curăță hărțile și numele zonelor"
+      },
+      "relocate_charging_station": {
+        "name": "Relocate charging station"
+      }
+    },
+    "switch": {
+      "area": {
+        "name": "Suprafață {name}"
+      },
+      "blade_status": {
+        "name": "Lame pornite/oprite"
+      },
+      "is_mow": {
+        "name": "Tundere pornită/oprită"
+      },
+      "is_dump": {
+        "name": "Descărcarea ierbii On/Off"
+      },
+      "is_edge": {
+        "name": "Taie marginile"
+      },
+      "rain_tactics": {
+        "name": "Rain detection (during mow) On/Off"
+      },
+      "rain_detection": {
+        "name": "Rain detection (Mower) On/Off"
+      },
+      "side_led": {
+        "name": "LED lateral Pornit/Oprit"
+      },
+      "perimeter_first_on_off": {
+        "name": "Perimetrul întâi"
+      },
+      "schedule_updates": {
+        "name": "Turn Updates On/Off"
+      },
+      "manual_light": {
+        "name": "Manual light on/off"
+      },
+      "night_light": {
+        "name": "Night light on/off"
+      }
+    },
+    "select": {
+      "channel_mode": {
+        "name": "Modul de tăiere",
+        "state": {
+          "single_grid": "Grilă simplă",
+          "double_grid": "Grila de șah",
+          "segment_grid": "Grilă mixtă/segmentată",
+          "no_grid": "Fără grilă"
+        }
+      },
+      "mowing_laps": {
+        "name": "Modul patrulă de graniță",
+        "state": {
+          "none": "Niciuna",
+          "one": "unu",
+          "two": "doi",
+          "three": "trei",
+          "four": "patru"
+        }
+      },
+      "obstacle_laps": {
+        "name": "Modul Secțiuni obstacol",
+        "state": {
+          "none": "Niciuna",
+          "one": "unu",
+          "two": "doi",
+          "three": "trei",
+          "four": "patru"
+        }
+      },
+      "border_mode": {
+        "name": "Ordinea de cosire",
+        "state": {
+          "border_first": "Întâi frontiera",
+          "grid_first": "Mai întâi grila"
+        }
+      },
+      "bypass_mode": {
+        "name": "Modul de evitare a obstacolelor",
+        "state": {
+          "direct_touch": "Atingere directă",
+          "slow_touch": "Atingere lentă",
+          "less_touch": "Mai puțin atins",
+          "no_touch": "Fără atingere",
+          "sensitive": "Sensibil"
+        }
+      },
+      "cutting_angle_mode": {
+        "name": "Modul unghiului căii tăiate",
+        "state": {
+          "relative_angle": "Unghi relativ",
+          "absolute_angle": "Unghiul absolut",
+          "random_angle": "Unghi aleatoriu"
+        }
+      },
+      "traversal_mode": {
+        "name": "Mod de traversare",
+        "state": {
+          "direct": "Direct",
+          "follow_perimeter": "Urmărește perimetrul"
+        }
+      },
+      "turning_mode": {
+        "name": "Mod de întoarcere",
+        "state": {
+          "multipoint": "Întoarcere în mai multe puncte",
+          "zero_turn": "Întoarcere pe loc"
+        }
+      },
+      "cutter_mode": {
+        "name": "Cutter Speed",
+        "state": {
+          "normal": "Medium",
+          "slow": "Slow",
+          "fast": "Fast"
+        }
+      }
+    },
+    "number": {
+      "start_progress": {
+        "name": "Progresul la start"
+      },
+      "blade_height": {
+        "name": "Înălțimea lamelor"
+      },
+      "blade_height_inches": {
+        "name": "Înălțimea lamei (inch)"
+      },
+      "working_speed": {
+        "name": "Viteza de lucru"
+      },
+      "cutting_angle": {
+        "name": "Unghiul de tăiere"
+      },
+      "path_spacing": {
+        "name": "Spațiere traiectorie"
+      },
+      "dumping_interval": {
+        "name": "Frecvența de dumping"
+      },
+      "toward_included_angle": {
+        "name": "Unghiul de trecere"
+      }
+    },
+    "device_tracker": {
+      "name": "Monitorizarea dispozitivului"
+    }
+  },
+  "selector": {
+    "border_mode": {
+      "options": {
+        "0": "Perimetrul întâi",
+        "1": "Mai întâi grila"
+      }
+    },
+    "ultra_wave": {
+      "options": {
+        "0": "Atingere directă",
+        "1": "Atingere lentă",
+        "2": "Atingere redusă",
+        "10": "Fără atingere",
+        "11": "Sensibil"
+      }
+    },
+    "channel_mode": {
+      "options": {
+        "0": "Grilă simplă",
+        "1": "Grila de șah",
+        "2": "Grilă mixtă/segmentată",
+        "3": "Fără grilă"
+      }
+    },
+    "rain_tactics": {
+      "options": {
+        "0": "Oprit",
+        "1": "Pornit"
+      }
+    },
+    "toward_mode": {
+      "options": {
+        "0": "Unghi relativ",
+        "1": "Unghi absolut",
+        "2": "Unghi aleatoriu"
+      }
+    },
+    "mowing_laps": {
+      "options": {
+        "0": "Niciuna",
+        "1": "O tură",
+        "2": "Două ture",
+        "3": "Trei ture",
+        "4": "Patru ture"
+      }
+    },
+    "obstacle_laps": {
+      "options": {
+        "0": "Niciuna",
+        "1": "O tură",
+        "2": "Două ture",
+        "3": "Trei ture",
+        "4": "Patru ture"
+      }
+    }
+  },
+  "services": {
+    "cancel_job": {
+      "name": "Anulează sarcina curentă",
+      "description": "Oprește fumătorul și șterge sarcina curentă."
+    },
+    "start_mow": {
+      "name": "Pornește urcarea",
+      "description": "Porniți operația de montare cu setări personalizate.",
+      "fields": {
+        "modify": {
+          "name": "Modify existing job",
+          "description": "Whether to modify an existing job or start a new one."
+        },
+        "is_mow": {
+          "name": "Se datorează",
+          "description": "Dacă tunderea este activă. (Yuka)."
+        },
+        "is_dump": {
+          "name": "Fac Dumping",
+          "description": "Dacă descărcarea ierbii este activă. (Yuka)."
+        },
+        "is_edge": {
+          "name": "Mat de margine",
+          "description": "Dacă modul de bordură este activ. (Yuka)."
+        },
+        "collect_grass_frequency": {
+          "name": "Frecvență colectare iarbă",
+          "description": "Frecvența de colectare a ierbii (în metri pătrați). (Yuka)."
+        },
+        "border_mode": {
+          "name": "Comanda Mow",
+          "description": "Ordinul căii de mormânt (primul sau grila întâi)."
+        },
+        "job_version": {
+          "name": "Versiune Job",
+          "description": "Versiunea postului."
+        },
+        "job_id": {
+          "name": "ID job",
+          "description": "ID Job"
+        },
+        "speed": {
+          "name": "Viteză",
+          "description": "Viteza mormântării."
+        },
+        "ultra_wave": {
+          "name": "Detectarea obstacolelor",
+          "description": "Modul de evitare a obstacolelor."
+        },
+        "channel_mode": {
+          "name": "Modul cale de tăiere",
+          "description": "Calea de tăiere (doar pentru zigzag, șescom, zigzag adaptiv sau perimetr)."
+        },
+        "channel_width": {
+          "name": "Lățimea căii",
+          "description": "Lățimea căii de cosit (în cm)."
+        },
+        "rain_tactics": {
+          "name": "Detectarea ploii",
+          "description": "Detectarea ploii."
+        },
+        "blade_height": {
+          "name": "Înălțime lamă",
+          "description": "Înălţimea lamei."
+        },
+        "toward": {
+          "name": "Unghiul de pornire a traiectoriei",
+          "description": "Direcţia de pornire pentru umăr."
+        },
+        "toward_included_angle": {
+          "name": "Unghiul de trecere",
+          "description": "La selectarea grilei schimbă al doilea unghi (implicit este de 90 de grade)."
+        },
+        "toward_mode": {
+          "name": "Mod unghi tăiat",
+          "description": "Direcţia glulară a muşchiului."
+        },
+        "mowing_laps": {
+          "name": "Perimetru Lapţi de portaj",
+          "description": "Numărul de robinete în jurul perimetrului zonei de umezire."
+        },
+        "obstacle_laps": {
+          "name": "Zonele fără urme",
+          "description": "Numărul de lacuri în jurul zonelor fără destinaţie."
+        },
+        "start_progress": {
+          "name": "Progres Start",
+          "description": "Progres de inceput procent."
+        },
+        "areas": {
+          "name": "Selecția zonei",
+          "description": "Lista zonelor care trebuie aruncate (reprezentate ca întregi)."
+        }
+      }
+    },
+    "start_stop_blades": {
+      "name": "Start or stop blades",
+      "description": "Start or stop the blades manually.",
+      "fields": {
+        "start_stop": {
+          "name": "Start or stop",
+          "description": "Whether blades are on or off."
+        },
+        "blade_height": {
+          "name": "Blade height",
+          "description": "Height of the blade."
+        }
+      }
+    },
+    "set_non_work_hours": {
+      "name": "Set non-work hours",
+      "description": "Set the hours when the mower is not working.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "Start time of the non-work hours."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "End time of the non-work hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_ready": {
+      "message": "Dispozitivul nu este pregătit."
+    },
+    "pause_failed": {
+      "message": "Nu s-a reușit punerea în pauză a mașinii de tuns iarba."
+    },
+    "resume_failed": {
+      "message": "Nu s-a reușit reluarea activității mașinii de tuns iarba."
+    },
+    "start_failed": {
+      "message": "Nu s-a reușit pornirea mașinii de tuns iarba."
+    },
+    "dock_failed": {
+      "message": "Nu s-a reușit trimiterea cositoarei la doc."
+    },
+    "dock_cancel_failed": {
+      "message": "Nu a reușit să oprească, când se întorcea la doc."
+    },
+    "command_failed": {
+      "message": "Nu s-a reușit trimiterea comenzii către mașina de tuns iarba."
+    }
+  }
+}

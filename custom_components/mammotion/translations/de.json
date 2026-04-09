@@ -1,0 +1,580 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Das Gerät ist bereits konfiguriert",
+      "already_in_progress": "Der Konfigurationsprozess läuft bereits",
+      "no_devices_found": "Es wurden keine Geräte gefunden",
+      "no_devices_found_in_account": "Es wurden keine Geräte in deinem Account gefunden",
+      "bluetooth_and_account_mismatch": "Es wurde kein Bluetooth-Gerät in deinem Account gefunden",
+      "no_longer_present": "Das Gerät ist nicht länger verfügbar",
+      "not_supported": "Das Gerät wird nicht unterstützt",
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Konfiguriere {name}",
+        "data": {
+          "stay_connected_bluetooth": "Bluetooth-Verbindung aufrechterhalten"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "use_wifi": "Verwende Wi-Fi",
+          "account_name": "Mammotion E-Mail oder Account Nummer",
+          "password": "Mammotion Kennwort"
+        }
+      },
+      "user": {
+        "data": {
+          "address": "Gerät",
+          "stay_connected_bluetooth": "Bluetooth-Verbindung aufrechterhalten"
+        },
+        "description": "Wähle deinen Mähroboter"
+      },
+      "wifi": {
+        "data": {
+          "use_wifi": "Wi-Fi verwenden (abwählen und senden, um Bluetooth zu nutzen)",
+          "account_name": "Mammotion E-Mail oder Account Nummer",
+          "password": "Mammotion Kennwort"
+        },
+        "title": "Mit Wi-Fi verbinden",
+        "description": "Geben Sie Ihre Mammotion E-Mail oder ID und das Passwort ein"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "title": "Aktualisiere die Konfiguration",
+          "stay_connected_bluetooth": "Bluetooth-Verbindung aufrechterhalten"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "error_1_message": {
+        "name": "Letzte Fehlermeldung"
+      },
+      "error_1_time": {
+        "name": "Letzter Fehlerzeitpunkt"
+      },
+      "error_1_code": {
+        "name": "Letzter Fehlercode"
+      },
+      "battery_percent": {
+        "name": "Batterie"
+      },
+      "ble_rssi": {
+        "name": "BLE RSSI"
+      },
+      "camera_brightness": {
+        "name": "Kamera Helligkeit"
+      },
+      "wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      },
+      "mnet_rssi": {
+        "name": "Mobilfunk RSSI"
+      },
+      "connect_type": {
+        "name": "Verbindungsart"
+      },
+      "gps_stars": {
+        "name": "Satelliten (Roboter)"
+      },
+      "blade_height": {
+        "name": "Schnitthöhe"
+      },
+      "area": {
+        "name": "Bereich"
+      },
+      "mowing_speed": {
+        "name": "Mähgeschwindigkeit"
+      },
+      "progress": {
+        "name": "Fortschritt"
+      },
+      "total_time": {
+        "name": "Gesamtzeit"
+      },
+      "elapsed_time": {
+        "name": "Vergangene Zeit"
+      },
+      "left_time": {
+        "name": "Verbleibende Zeit"
+      },
+      "l1_satellites": {
+        "name": "L1 Satelliten (Co-Viewing)"
+      },
+      "l2_satellites": {
+        "name": "L2 Satelliten (Co-Viewing)"
+      },
+      "position_mode": {
+        "name": "RTK Position"
+      },
+      "position_type": {
+        "name": "Typ der Gerätepositionierung",
+        "state": {
+          "AREA_BORDER_ON": "Auf Perimeter",
+          "AREA_INSIDE": "Innerhalb Fläche",
+          "AREA_OUT": "Außerhalb Fläche",
+          "CHANNEL_AREA_OVERLAP": "Pfade überlappen",
+          "CHANNEL_ON": "Auf Pfad",
+          "CHARGE_ON": "Ladestation",
+          "DUMPING_AREA_INSIDE": "Innerhalb Ablagefläche",
+          "DUMPING_OUTSIDE": "Außerhalb Ablagefläche",
+          "ABNORMAL_POSITIONING": "Positionierungsfehler",
+          "NO_AREAS": "Keine Flächen gefunden",
+          "OBS_ON": "An Hindernis",
+          "TURN_AREA_INSIDE": "In Wendebereich",
+          "VIRTUAL_INSIDE": "In virtueller Fläche"
+        }
+      },
+      "activity_mode": {
+        "name": "Aktivitätsmodus",
+        "state": {
+          "MODE_NOT_ACTIVE": "Nicht aktiv",
+          "MODE_ONLINE": "Online",
+          "MODE_OFFLINE": "Offline",
+          "MODE_DISABLE": "Deaktiviert",
+          "MODE_INITIALIZATION": "Initialisiere",
+          "MODE_READY": "Bereit",
+          "MODE_WORKING": "Arbeitet",
+          "MODE_RETURNING": "Rückkehr",
+          "MODE_CHARGING": "Lädt",
+          "MODE_UPDATING": "Update",
+          "MODE_LOCK": "Gesperrt",
+          "MODE_PAUSE": "Pausiert",
+          "MODE_MANUAL_MOWING": "Manuelles Mähen",
+          "MODE_UPDATE_SUCCESS": "Update erfolgreich",
+          "MODE_OTA_UPGRADE_FAIL": "Update fehlgeschlagen",
+          "MODE_JOB_DRAW": "Richte Job ein",
+          "MODE_OBSTACLE_DRAW": "Richte Hindernisse ein",
+          "MODE_CHANNEL_DRAW": "Richte Kanal ein",
+          "MODE_ERASER_DRAW": "Richte Löschung ein",
+          "MODE_EDIT_BOUNDARY": "Editing boundary",
+          "MODE_LOCATION_ERROR": "Platzierungsfehler",
+          "MODE_BOUNDARY_JUMP": "Boundary crossed",
+          "MODE_CHARGING_PAUSE": "Laden pausiert"
+        }
+      },
+      "work_area": {
+        "name": "Arbeitsbereich"
+      },
+      "maintenance_distance": {
+        "name": "Gesamtkilometerstand"
+      },
+      "maintenance_work_time": {
+        "name": "Aufgabendauer"
+      },
+      "maintenance_bat_cycles": {
+        "name": "Batteriezyklen",
+        "unit_of_measurement": "Zyklen"
+      },
+      "non_work_hours": {
+        "name": "Arbeitsfreie Zeit"
+      },
+      "rtk_lora": {
+        "name": "LoRa Version"
+      },
+      "rtk_latitude": {
+        "name": "Breitengrad"
+      },
+      "rtk_longitude": {
+        "name": "Längengrad"
+      },
+      "rtk_wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      }
+    },
+    "button": {
+      "start_map_sync": {
+        "name": "Synchronisiere Karte"
+      },
+      "start_schedule_sync": {
+        "name": "Synchronisiere Zeitplan"
+      },
+      "join_webrtc": {
+        "name": "Kamera des Rasenmähers starten"
+      },
+      "resync_rtk_dock": {
+        "name": "Synchronisiere RTK und Ladestation"
+      },
+      "release_from_dock": {
+        "name": "Abdocken"
+      },
+      "emergency_nudge_forward": {
+        "name": "Notfall-Schub vorwärts"
+      },
+      "emergency_nudge_left": {
+        "name": "Notfall-Schub links"
+      },
+      "emergency_nudge_right": {
+        "name": "Notfall-Schub rechts"
+      },
+      "emergency_nudge_back": {
+        "name": "Notfall-Schub rückwärts"
+      },
+      "cancel_task": {
+        "name": "Aktuelle Aufgabe abbrechen"
+      },
+      "clear_all_mapdata": {
+        "name": "Bereinige alle Karten- und Bereichsdaten"
+      },
+      "relocate_charging_station": {
+        "name": "Ladestation umsetzen"
+      }
+    },
+    "switch": {
+      "area": {
+        "name": "Bereich {name}"
+      },
+      "blade_status": {
+        "name": "Klingen An/Aus"
+      },
+      "is_mow": {
+        "name": "Mähen An/Aus"
+      },
+      "is_dump": {
+        "name": "Gras sammeln"
+      },
+      "is_edge": {
+        "name": "Kanten schneiden"
+      },
+      "rain_tactics": {
+        "name": "Regenerkennung (beim Mähen)"
+      },
+      "rain_detection": {
+        "name": "Regenerkennung (Roboter)"
+      },
+      "side_led": {
+        "name": "Seitenlicht"
+      },
+      "perimeter_first_on_off": {
+        "name": "Zuerst den Umfang"
+      },
+      "schedule_updates": {
+        "name": "Updates ein-/ausschalten"
+      },
+      "manual_light": {
+        "name": "Manuelles Licht an/aus"
+      },
+      "night_light": {
+        "name": "Nachtlicht an/aus"
+      }
+    },
+    "select": {
+      "channel_mode": {
+        "name": "Navigationsmodus",
+        "state": {
+          "single_grid": "Einzelnes Raster",
+          "double_grid": "Doppeltes Raster",
+          "segment_grid": "Segment Raster",
+          "no_grid": "Kein Raster"
+        }
+      },
+      "mowing_laps": {
+        "name": "Patrouillenrunden für den seitlichen Rasenschnitt",
+        "state": {
+          "none": "Keine",
+          "one": "Eine",
+          "two": "Zwei",
+          "three": "Drei",
+          "four": "Vier"
+        }
+      },
+      "obstacle_laps": {
+        "name": "Patrouillenrunden für Mähen von No-Go-Zonen",
+        "state": {
+          "none": "Keine",
+          "one": "Eine",
+          "two": "Zwei",
+          "three": "Drei",
+          "four": "Vier"
+        }
+      },
+      "border_mode": {
+        "name": "Ausführungsreihenfolge des Pfades",
+        "state": {
+          "border_first": "Zuerst den Umfang",
+          "grid_first": "Zuerst das Raster"
+        }
+      },
+      "bypass_mode": {
+        "name": "Modus der Hinderniserkennung",
+        "state": {
+          "direct_touch": "Direkte Berührung",
+          "slow_touch": "Langsame Berührung",
+          "less_touch": "Weniger Berührung",
+          "no_touch": "Keine Berührung",
+          "sensitive": "Sensitiv"
+        }
+      },
+      "cutting_angle_mode": {
+        "name": "Wegwinkel Modus",
+        "state": {
+          "relative_angle": "Relativer Winkel",
+          "absolute_angle": "Absoluter Winkel",
+          "random_angle": "Zufälliger Winkel"
+        }
+      },
+      "traversal_mode": {
+        "name": "Aufladungsmodus",
+        "state": {
+          "direct": "Direkt",
+          "follow_perimeter": "Dem Umfang folgen"
+        }
+      },
+      "turning_mode": {
+        "name": "Wendemodus",
+        "state": {
+          "multipoint": "Mehrpunkt-Wendung",
+          "zero_turn": "Nullwendung"
+        }
+      },
+      "cutter_mode": {
+        "name": "Messerdrehzahl",
+        "state": {
+          "normal": "Mittel",
+          "slow": "Niedrig",
+          "fast": "Hoch"
+        }
+      }
+    },
+    "number": {
+      "start_progress": {
+        "name": "Fortschritt beim Start"
+      },
+      "blade_height": {
+        "name": "Schnitthöhe"
+      },
+      "blade_height_inches": {
+        "name": "Schnitthöhe (Zoll)"
+      },
+      "working_speed": {
+        "name": "Aufgabengeschwindigkeit"
+      },
+      "cutting_angle": {
+        "name": "Wegwinkel"
+      },
+      "path_spacing": {
+        "name": "Wegabstand"
+      },
+      "dumping_interval": {
+        "name": "Intervall für das Entleeren"
+      },
+      "toward_included_angle": {
+        "name": "Kreuzungswinkel"
+      }
+    },
+    "device_tracker": {
+      "name": "Geräte Standort"
+    }
+  },
+  "selector": {
+    "border_mode": {
+      "options": {
+        "0": "Umfang zuerst",
+        "1": "Fläche zuerst"
+      }
+    },
+    "ultra_wave": {
+      "options": {
+        "0": "Direkte Berührung",
+        "1": "Langsame Berührung",
+        "2": "Wenig Berührung",
+        "10": "Keine Berührung",
+        "11": "Sensitiv"
+      }
+    },
+    "channel_mode": {
+      "options": {
+        "0": "Zigzag Muster",
+        "1": "Schachbrett Muster",
+        "2": "Adaptives Zigzag Muster",
+        "3": "Nur Umfang"
+      }
+    },
+    "rain_tactics": {
+      "options": {
+        "0": "Aus",
+        "1": "Ein"
+      }
+    },
+    "toward_mode": {
+      "options": {
+        "0": "Relativer Winkel",
+        "1": "Absoluter Winkel",
+        "2": "Zufälliger Winkel"
+      }
+    },
+    "mowing_laps": {
+      "options": {
+        "0": "Keine",
+        "1": "Eine Runde",
+        "2": "Zwei Runden",
+        "3": "Drei Runden",
+        "4": "Vier Runden"
+      }
+    },
+    "obstacle_laps": {
+      "options": {
+        "0": "Keine",
+        "1": "Eine Runde",
+        "2": "Zwei Runden",
+        "3": "Drei Runden",
+        "4": "Vier Runden"
+      }
+    }
+  },
+  "services": {
+    "cancel_job": {
+      "name": "Aktuelle Aufgabe abbrechen",
+      "description": "Stoppt den Mähroboter und bereinigt die aktuelle Aufgabe."
+    },
+    "start_mow": {
+      "name": "Starte Mähvorgang",
+      "description": "Startet einen Mähvorgang mit individuellen Einstellungen.",
+      "fields": {
+        "modify": {
+          "name": "Modify existing job",
+          "description": "Whether to modify an existing job or start a new one."
+        },
+        "is_mow": {
+          "name": "Mähen",
+          "description": "Gibt an, ob Mähen aktiviert ist. (Yuka)."
+        },
+        "is_dump": {
+          "name": "Gras sammeln",
+          "description": "Gibt an, ob Gras sammeln aktiviert ist. (Yuka)."
+        },
+        "is_edge": {
+          "name": "Kanten schneiden",
+          "description": "Gibt an, ob der Modus zum Kanten schneiden aktiv ist. (Yuka)."
+        },
+        "collect_grass_frequency": {
+          "name": "Intervall für das Entleeren",
+          "description": "Häufigkeit für das Auffangen von Gras (in Quadratmetern). (Yuka)."
+        },
+        "border_mode": {
+          "name": "Ausführungsreihenfolge des Pfades",
+          "description": "Pfadreihenfolge fürs Mähen (zuerst Perimeter oder Raster)."
+        },
+        "job_version": {
+          "name": "Job Version",
+          "description": "Version des Jobs."
+        },
+        "job_id": {
+          "name": "Job ID",
+          "description": "ID des Jobs."
+        },
+        "speed": {
+          "name": "Geschwindigkeit",
+          "description": "Geschwindigkeit beim Mähen."
+        },
+        "ultra_wave": {
+          "name": "Modus der Hinderniserkennung",
+          "description": "Bypass Strategie / Modus der Hinderniserkennung beim Mähen."
+        },
+        "channel_mode": {
+          "name": "Navigationsmodus",
+          "description": "Raster für die Navigation (Einzel, Doppel, Segment oder kein Raster)."
+        },
+        "channel_width": {
+          "name": "Wegabstand",
+          "description": "Wähle den Wegabstand (in cm)."
+        },
+        "rain_tactics": {
+          "name": "Regenerkennung",
+          "description": "Stoppt das Mähen, wenn Regen erkannt wird."
+        },
+        "blade_height": {
+          "name": "Schnitthöhe",
+          "description": "Gewünschte Schnitthöhe."
+        },
+        "toward": {
+          "name": "Wegwinkel",
+          "description": "Wegwinkel für das Mähen."
+        },
+        "toward_included_angle": {
+          "name": "Wegwinkel im Verhältnis zum Raster",
+          "description": "Ändern des zweiten Winkels bei Auswahl eines Rasters."
+        },
+        "toward_mode": {
+          "name": "Wegwinkel Modus",
+          "description": "Wähle den Modus für den Wegwinkel."
+        },
+        "mowing_laps": {
+          "name": "Patrouillenrunden für den seitlichen Rasenschnitt",
+          "description": "Anzahl der Runden für den seitlichen Rasenschnitt."
+        },
+        "obstacle_laps": {
+          "name": "Mähen von No-Go-Zonen",
+          "description": "Anzahl der Runden rund um Hindernisse."
+        },
+        "start_progress": {
+          "name": "Fortschritt beim Start",
+          "description": "Fortschritt beim Start in Prozent."
+        },
+        "areas": {
+          "name": "Bereiche",
+          "description": "Auswahl der zu mähenden Bereiche."
+        }
+      }
+    },
+    "start_stop_blades": {
+      "name": "Starte oder stoppe Klingen",
+      "description": "Klingen manuell starten oder stoppen.",
+      "fields": {
+        "start_stop": {
+          "name": "Start oder Stopp",
+          "description": "Ob Klingen an oder aus."
+        },
+        "blade_height": {
+          "name": "Schnitthöhe",
+          "description": "Höhe der Klinge"
+        }
+      }
+    },
+    "set_non_work_hours": {
+      "name": "Set non-work hours",
+      "description": "Set the hours when the mower is not working.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "Start time of the non-work hours."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "End time of the non-work hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_ready": {
+      "message": "Das Gerät ist aktuell nicht bereit."
+    },
+    "pause_failed": {
+      "message": "Pausieren des Mähroboters fehlgeschlagen."
+    },
+    "resume_failed": {
+      "message": "Fortsetzen des Mähroboters fehlgeschlagen."
+    },
+    "start_failed": {
+      "message": "Starten des Mähroboters fehlgeschlagen."
+    },
+    "dock_failed": {
+      "message": "Rückkehr des Mähroboters zur Ladestation fehlgeschlagen."
+    },
+    "dock_cancel_failed": {
+      "message": "Stoppen der Rückkehr des Mähroboters zur Ladestation fehlgeschlagen."
+    },
+    "command_failed": {
+      "message": "Senden eines Befehls zum Mähroboter fehlgeschlagen."
+    }
+  }
+}

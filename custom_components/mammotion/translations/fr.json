@@ -1,0 +1,580 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "L'appareil est déjà configuré",
+      "already_in_progress": "Le flux de configuration est déjà en cours",
+      "no_devices_found": "Aucun appareil trouvé",
+      "no_devices_found_in_account": "Aucun appareil configuré sur votre compte",
+      "bluetooth_and_account_mismatch": "Appareil Bluetooth introuvable dans votre compte",
+      "no_longer_present": "L'appareil n'est plus présent",
+      "not_supported": "Appareil non pris en charge",
+      "reconfigure_successful": "Reconfiguration réussie"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Configuration de {name}",
+        "data": {
+          "stay_connected_bluetooth": "Garder le Bluetooth connecté"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "use_wifi": "Utilisez le Wi-Fi",
+          "account_name": "E-mail ou numéro de compte Mammotion",
+          "password": "Mot de passe du compte Mammotion"
+        }
+      },
+      "user": {
+        "data": {
+          "address": "Appareil",
+          "stay_connected_bluetooth": "Garder le Bluetooth connecté"
+        },
+        "description": "Choisissez votre tondeuse"
+      },
+      "wifi": {
+        "data": {
+          "use_wifi": "Utiliser le Wi-Fi (décocher et confirmer pour utiliser le Bluetooth)",
+          "account_name": "E-mail ou numéro de compte Mammotion",
+          "password": "Mot de passe du compte Mammotion"
+        },
+        "title": "Se connecter au Wi-Fi",
+        "description": "Entrez l'adresse e-mail ou l'identifiant et le mot de passe de votre compte Mammotion"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "title": "Mettre à jour la configuration",
+          "stay_connected_bluetooth": "Garder le Bluetooth connecté"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "error_1_message": {
+        "name": "Dernière erreur"
+      },
+      "error_1_time": {
+        "name": "Heure de la dernière erreur"
+      },
+      "error_1_code": {
+        "name": "Dernier code d'erreur"
+      },
+      "battery_percent": {
+        "name": "Batterie"
+      },
+      "ble_rssi": {
+        "name": "Qualité du signal Bluetooth"
+      },
+      "camera_brightness": {
+        "name": "Luminosité de la caméra"
+      },
+      "wifi_rssi": {
+        "name": "Qualité du signal Wi-Fi"
+      },
+      "mnet_rssi": {
+        "name": "Qualité du signal Réseau mobile"
+      },
+      "connect_type": {
+        "name": "Connexion"
+      },
+      "gps_stars": {
+        "name": "Satellites (Robot)"
+      },
+      "blade_height": {
+        "name": "Hauteur des lames"
+      },
+      "area": {
+        "name": "Zone"
+      },
+      "mowing_speed": {
+        "name": "Vitesse de tonte"
+      },
+      "progress": {
+        "name": "Progression"
+      },
+      "total_time": {
+        "name": "Temps total"
+      },
+      "elapsed_time": {
+        "name": "Temps écoulé"
+      },
+      "left_time": {
+        "name": "Temps restant"
+      },
+      "l1_satellites": {
+        "name": "Satellites L1 (Co-Visionnage)"
+      },
+      "l2_satellites": {
+        "name": "Satellites L2 (Co-Visionnage)"
+      },
+      "position_mode": {
+        "name": "Position RTK"
+      },
+      "position_type": {
+        "name": "Type de position de l'appareil",
+        "state": {
+          "AREA_BORDER_ON": "At perimeter",
+          "AREA_INSIDE": "Inside area",
+          "AREA_OUT": "Outside area",
+          "CHANNEL_AREA_OVERLAP": "Path area overlap",
+          "CHANNEL_ON": "On path",
+          "CHARGE_ON": "At charging station",
+          "DUMPING_AREA_INSIDE": "In dump area",
+          "DUMPING_OUTSIDE": "Outside dump area",
+          "ABNORMAL_POSITIONING": "Position error",
+          "NO_AREAS": "No areas defined",
+          "OBS_ON": "At obstacle",
+          "TURN_AREA_INSIDE": "In turn area",
+          "VIRTUAL_INSIDE": "In virtual area"
+        }
+      },
+      "activity_mode": {
+        "name": "Mode activité",
+        "state": {
+          "MODE_NOT_ACTIVE": "Not active",
+          "MODE_ONLINE": "Online",
+          "MODE_OFFLINE": "Offline",
+          "MODE_DISABLE": "Disabled",
+          "MODE_INITIALIZATION": "Initializing",
+          "MODE_READY": "Ready",
+          "MODE_WORKING": "Working",
+          "MODE_RETURNING": "Returning",
+          "MODE_CHARGING": "Charging",
+          "MODE_UPDATING": "Updating",
+          "MODE_LOCK": "Locked",
+          "MODE_PAUSE": "Paused",
+          "MODE_MANUAL_MOWING": "Manual mowing",
+          "MODE_UPDATE_SUCCESS": "Update successful",
+          "MODE_OTA_UPGRADE_FAIL": "Update failed",
+          "MODE_JOB_DRAW": "Drawing job",
+          "MODE_OBSTACLE_DRAW": "Drawing obstacles",
+          "MODE_CHANNEL_DRAW": "Drawing channel",
+          "MODE_ERASER_DRAW": "Drawing eraser",
+          "MODE_EDIT_BOUNDARY": "Editing boundary",
+          "MODE_LOCATION_ERROR": "Location error",
+          "MODE_BOUNDARY_JUMP": "Boundary crossed",
+          "MODE_CHARGING_PAUSE": "Charging paused"
+        }
+      },
+      "work_area": {
+        "name": "Zone de travail"
+      },
+      "maintenance_distance": {
+        "name": "Kilométrage total"
+      },
+      "maintenance_work_time": {
+        "name": "Temps de travail total"
+      },
+      "maintenance_bat_cycles": {
+        "name": "Cycles de batterie",
+        "unit_of_measurement": "cycles"
+      },
+      "non_work_hours": {
+        "name": "Non-work hours"
+      },
+      "rtk_lora": {
+        "name": "Version LoRa"
+      },
+      "rtk_latitude": {
+        "name": "Latitude"
+      },
+      "rtk_longitude": {
+        "name": "Longitude"
+      },
+      "rtk_wifi_rssi": {
+        "name": "Qualité du signal Wi-Fi"
+      }
+    },
+    "button": {
+      "start_map_sync": {
+        "name": "Synchroniser les cartes"
+      },
+      "start_schedule_sync": {
+        "name": "Synchronize schedules"
+      },
+      "join_webrtc": {
+        "name": "Activer la caméra durant la tonte"
+      },
+      "resync_rtk_dock": {
+        "name": "Synchroniser RTK et base"
+      },
+      "release_from_dock": {
+        "name": "Quitter la base"
+      },
+      "emergency_nudge_forward": {
+        "name": "Mouvement d'urgence en avant"
+      },
+      "emergency_nudge_left": {
+        "name": "Mouvement d'urgence à gauche"
+      },
+      "emergency_nudge_right": {
+        "name": "Mouvement d'urgence à droite"
+      },
+      "emergency_nudge_back": {
+        "name": "Mouvement d'urgence en arrière"
+      },
+      "cancel_task": {
+        "name": "Annuler la tâche en cours"
+      },
+      "clear_all_mapdata": {
+        "name": "Supprimer les cartes et les noms de zones"
+      },
+      "relocate_charging_station": {
+        "name": "Déplacer la station de recharge"
+      }
+    },
+    "switch": {
+      "area": {
+        "name": "Zone {name}"
+      },
+      "blade_status": {
+        "name": "Activation des lames"
+      },
+      "is_mow": {
+        "name": "Tonte"
+      },
+      "is_dump": {
+        "name": "Ramassage de l'herbe"
+      },
+      "is_edge": {
+        "name": "Coupe des bordures"
+      },
+      "rain_tactics": {
+        "name": "Détection de pluie (Durant la tonte) Activer/ Désactiver"
+      },
+      "rain_detection": {
+        "name": "Détection de pluie (Tonte) Activer/ Désactiver"
+      },
+      "side_led": {
+        "name": "LED latérales"
+      },
+      "perimeter_first_on_off": {
+        "name": "Bordure d'abord"
+      },
+      "schedule_updates": {
+        "name": "Activer les mises à jour Activer/ Désactiver"
+      },
+      "manual_light": {
+        "name": "Allumage/extinction manuelle de la lumière"
+      },
+      "night_light": {
+        "name": "Éclairage de nuit allumé/éteint"
+      }
+    },
+    "select": {
+      "channel_mode": {
+        "name": "Mode de trajectoire de tonte",
+        "state": {
+          "single_grid": "Trajectoire en zigzag",
+          "double_grid": "Trajectoire en quadrillage",
+          "segment_grid": "Trajectoire en zigzag adaptative",
+          "no_grid": "Périmètre uniquement"
+        }
+      },
+      "mowing_laps": {
+        "name": "Tours de tonte du périmètre",
+        "state": {
+          "none": "Aucun",
+          "one": "Un",
+          "two": "Deux",
+          "three": "Trois",
+          "four": "Quatre"
+        }
+      },
+      "obstacle_laps": {
+        "name": "Tours de tonte de zones interdites",
+        "state": {
+          "none": "Aucun",
+          "one": "Un",
+          "two": "Deux",
+          "three": "Trois",
+          "four": "Quatre"
+        }
+      },
+      "border_mode": {
+        "name": "Ordre de tonte",
+        "state": {
+          "border_first": "Bordure d'abord",
+          "grid_first": "Grille d'abord"
+        }
+      },
+      "bypass_mode": {
+        "name": "Mode de détection d'obstacles",
+        "state": {
+          "direct_touch": "Toucher direct",
+          "slow_touch": "Toucher lent",
+          "less_touch": "Moins de contact",
+          "no_touch": "Pas de contact",
+          "sensitive": "Sensible"
+        }
+      },
+      "cutting_angle_mode": {
+        "name": "Angle de trajectoire",
+        "state": {
+          "relative_angle": "Angle relatif",
+          "absolute_angle": "Angle absolu",
+          "random_angle": "Angle aléatoire"
+        }
+      },
+      "traversal_mode": {
+        "name": "Trajet de recharge",
+        "state": {
+          "direct": "Direct",
+          "follow_perimeter": "Suivre le périmètre"
+        }
+      },
+      "turning_mode": {
+        "name": "Mode de demi-tour",
+        "state": {
+          "multipoint": "Virage multipoint",
+          "zero_turn": "Virage sur place"
+        }
+      },
+      "cutter_mode": {
+        "name": "Vitesse de coupe",
+        "state": {
+          "normal": "Moyenne",
+          "slow": "Lente",
+          "fast": "Rapide"
+        }
+      }
+    },
+    "number": {
+      "start_progress": {
+        "name": "Départ de la progression"
+      },
+      "blade_height": {
+        "name": "Hauteur des lames"
+      },
+      "blade_height_inches": {
+        "name": "Hauteur des lames (en pouces)"
+      },
+      "working_speed": {
+        "name": "Vitesse de fonctionnement"
+      },
+      "cutting_angle": {
+        "name": "Angle de coupe"
+      },
+      "path_spacing": {
+        "name": "Espacement des trajectoires"
+      },
+      "dumping_interval": {
+        "name": "Fréquence de vidage"
+      },
+      "toward_included_angle": {
+        "name": "Angle de traversée"
+      }
+    },
+    "device_tracker": {
+      "name": "Suivi de l'appareil"
+    }
+  },
+  "selector": {
+    "border_mode": {
+      "options": {
+        "0": "Bordure d'abord",
+        "1": "Grille d'abord"
+      }
+    },
+    "ultra_wave": {
+      "options": {
+        "0": "Toucher direct",
+        "1": "Toucher lent",
+        "2": "Moins de contact",
+        "10": "Pas de contact",
+        "11": "Sensible"
+      }
+    },
+    "channel_mode": {
+      "options": {
+        "0": "Trajectoire en zigzag",
+        "1": "Trajectoire en quadrillage",
+        "2": "Trajectoire en zigzag adaptative",
+        "3": "Périmètre uniquement"
+      }
+    },
+    "rain_tactics": {
+      "options": {
+        "0": "Désactivé",
+        "1": "Activé"
+      }
+    },
+    "toward_mode": {
+      "options": {
+        "0": "Angle relatif",
+        "1": "Angle absolu",
+        "2": "Angle aléatoire"
+      }
+    },
+    "mowing_laps": {
+      "options": {
+        "0": "Aucun",
+        "1": "Un tour",
+        "2": "Deux tours",
+        "3": "Trois tours",
+        "4": "Quatre tours"
+      }
+    },
+    "obstacle_laps": {
+      "options": {
+        "0": "Aucun",
+        "1": "Un tour",
+        "2": "Deux tours",
+        "3": "Trois tours",
+        "4": "Quatre tours"
+      }
+    }
+  },
+  "services": {
+    "cancel_job": {
+      "name": "Annuler la tâche en cours",
+      "description": "Arrête la tondeuse et efface la tâche en cours."
+    },
+    "start_mow": {
+      "name": "Commencer à tondre",
+      "description": "Démarrer l'opération de tonte avec des paramètres personnalisés.",
+      "fields": {
+        "modify": {
+          "name": "Modify existing job",
+          "description": "Whether to modify an existing job or start a new one."
+        },
+        "is_mow": {
+          "name": "Tonte",
+          "description": "Si la tonte est active. (Yuka)."
+        },
+        "is_dump": {
+          "name": "Ramassage de l'herbe",
+          "description": "Si le ramassage de l''herbe est actif. (Yuka)."
+        },
+        "is_edge": {
+          "name": "Mode bordure",
+          "description": "Si le mode bordure est actif. (Yuka)."
+        },
+        "collect_grass_frequency": {
+          "name": "Fréquence de ramassage de l'herbe",
+          "description": "Fréquence de ramassage de l'herbe (en mètres carrés). (Yuka)."
+        },
+        "border_mode": {
+          "name": "Ordre de tonte",
+          "description": "Ordre du chemin de tonte (bordure d'abord ou grille d'abord)."
+        },
+        "job_version": {
+          "name": "Version de la tâche",
+          "description": "Version de la tâche."
+        },
+        "job_id": {
+          "name": "Identifiant de la tâche",
+          "description": "Identifiant de la tâche."
+        },
+        "speed": {
+          "name": "Vitesse",
+          "description": "Vitesse de tonte."
+        },
+        "ultra_wave": {
+          "name": "Détection d'obstacles",
+          "description": "Stratégie de contournement pour la tonte."
+        },
+        "channel_mode": {
+          "name": "Mode canal",
+          "description": "Mode de trajectoire (quadrillage, zigzag, zigzag adaptatif ou périmètre seulement)."
+        },
+        "channel_width": {
+          "name": "Espacement des trajectoires",
+          "description": "Espacement des trajectoires (en cm)."
+        },
+        "rain_tactics": {
+          "name": "Détection de la pluie",
+          "description": "Détection de la pluie."
+        },
+        "blade_height": {
+          "name": "Hauteur de coupe",
+          "description": "Hauteur de coupe."
+        },
+        "toward": {
+          "name": "Angle",
+          "description": "Angle de direction pour la tonte."
+        },
+        "toward_included_angle": {
+          "name": "Angle par rapport à la grille",
+          "description": "Lors de la sélection de la grille, modifiez le deuxième angle."
+        },
+        "toward_mode": {
+          "name": "Mode de direction",
+          "description": "Mode angle."
+        },
+        "mowing_laps": {
+          "name": "Tours de tonte du périmètre",
+          "description": "Nombre de tours de tonte du périmètre."
+        },
+        "obstacle_laps": {
+          "name": "Tours de tonte des zones interdites",
+          "description": "Nombre de tours de tonte des zones interdites."
+        },
+        "start_progress": {
+          "name": "Démarrer à un pourcentage de progression",
+          "description": "Démarrer à un pourcentage de progression."
+        },
+        "areas": {
+          "name": "Zones",
+          "description": "Liste des zones à tondre (représentées sous forme d'entiers)."
+        }
+      }
+    },
+    "start_stop_blades": {
+      "name": "Démarrer ou arrêter les lames",
+      "description": "Démarrer ou arrêter les lames manuellement.",
+      "fields": {
+        "start_stop": {
+          "name": "Démarrer ou arrêter",
+          "description": "Si les lames sont activées ou désactivées."
+        },
+        "blade_height": {
+          "name": "Hauteur de coupe",
+          "description": "Hauteur de coupe."
+        }
+      }
+    },
+    "set_non_work_hours": {
+      "name": "Set non-work hours",
+      "description": "Set the hours when the mower is not working.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "Start time of the non-work hours."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "End time of the non-work hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_ready": {
+      "message": "L'appareil n'est pas prêt."
+    },
+    "pause_failed": {
+      "message": "Impossible de mettre la tondeuse en pause."
+    },
+    "resume_failed": {
+      "message": "Impossible de reprendre la tonte."
+    },
+    "start_failed": {
+      "message": "Impossible de démarrer la tonte."
+    },
+    "dock_failed": {
+      "message": "Impossible de renvoyer la tondeuse à la base."
+    },
+    "dock_cancel_failed": {
+      "message": "Impossible d'empêcher la tondeuse de revenir à la base."
+    },
+    "command_failed": {
+      "message": "Impossible d'envoyer la commande au robot."
+    }
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Enheten är redan konfigurerad",
+      "already_in_progress": "Konfigurationsflödet pågår redan",
+      "no_devices_found": "Inga enheter funna",
+      "no_devices_found_in_account": "Inga enheter funna på ditt konto",
+      "bluetooth_and_account_mismatch": "Ingen Bluetooth-enheten funnen på ditt konto",
+      "no_longer_present": "Enheten finns inte längre",
+      "not_supported": "Enheten stöds inte",
+      "reconfigure_successful": "Omkonfigurering lyckades"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Konfiguration {name}",
+        "data": {
+          "stay_connected_bluetooth": "Behåll Bluetooth anslutningen aktiv"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "use_wifi": "Använd Wi-Fi",
+          "account_name": "E-post eller kontonummer för Mammotion",
+          "password": "Lösenord för Mammotion-konto"
+        }
+      },
+      "user": {
+        "data": {
+          "address": "Enhet",
+          "stay_connected_bluetooth": "Behåll Bluetooth anslutningen aktiv"
+        },
+        "description": "Välj gräsklippare"
+      },
+      "wifi": {
+        "data": {
+          "use_wifi": "Använd Wi-Fi (avmarkera och klicka på skicka för att använda Bluetooth)",
+          "account_name": "E-post eller kontonummer för Mammotion",
+          "password": "Lösenord för Mammotion-konto"
+        },
+        "title": "Anslut till Wi-Fi",
+        "description": "Ange din e-postadress eller kontonummer samt lösenord för ditt Mammotion-konto"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "title": "Uppdatera konfigurationen",
+          "stay_connected_bluetooth": "Behåll Bluetooth anslutningen aktiv"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "error_1_message": {
+        "name": "Senaste fel"
+      },
+      "error_1_time": {
+        "name": "Senaste fel-tid"
+      },
+      "error_1_code": {
+        "name": "Senaste felkod"
+      },
+      "battery_percent": {
+        "name": "Batteri"
+      },
+      "ble_rssi": {
+        "name": "BLE RSSI"
+      },
+      "camera_brightness": {
+        "name": "Kamera ljusstyrka"
+      },
+      "wifi_rssi": {
+        "name": "Wifi RSSI"
+      },
+      "mnet_rssi": {
+        "name": "Mobil RSSI"
+      },
+      "connect_type": {
+        "name": "Anslutning"
+      },
+      "gps_stars": {
+        "name": "Satelliter (Robot)"
+      },
+      "blade_height": {
+        "name": "Klipphöjd"
+      },
+      "area": {
+        "name": "Område"
+      },
+      "mowing_speed": {
+        "name": "Klipphastighet"
+      },
+      "progress": {
+        "name": "Förlopp"
+      },
+      "total_time": {
+        "name": "Total tid"
+      },
+      "elapsed_time": {
+        "name": "Förfluten tid"
+      },
+      "left_time": {
+        "name": "Tid kvar"
+      },
+      "l1_satellites": {
+        "name": "L1-satelliter (samvisning)"
+      },
+      "l2_satellites": {
+        "name": "L2-satelliter (samvisning)"
+      },
+      "position_mode": {
+        "name": "RTK position"
+      },
+      "position_type": {
+        "name": "Typ av enhet",
+        "state": {
+          "AREA_BORDER_ON": "At perimeter",
+          "AREA_INSIDE": "Inside area",
+          "AREA_OUT": "Outside area",
+          "CHANNEL_AREA_OVERLAP": "Path area overlap",
+          "CHANNEL_ON": "On path",
+          "CHARGE_ON": "At charging station",
+          "DUMPING_AREA_INSIDE": "In dump area",
+          "DUMPING_OUTSIDE": "Outside dump area",
+          "ABNORMAL_POSITIONING": "Position error",
+          "NO_AREAS": "No areas defined",
+          "OBS_ON": "At obstacle",
+          "TURN_AREA_INSIDE": "In turn area",
+          "VIRTUAL_INSIDE": "In virtual area"
+        }
+      },
+      "activity_mode": {
+        "name": "Aktivitetsläge",
+        "state": {
+          "MODE_NOT_ACTIVE": "Not active",
+          "MODE_ONLINE": "Online",
+          "MODE_OFFLINE": "Offline",
+          "MODE_DISABLE": "Disabled",
+          "MODE_INITIALIZATION": "Initializing",
+          "MODE_READY": "Ready",
+          "MODE_WORKING": "Working",
+          "MODE_RETURNING": "Returning",
+          "MODE_CHARGING": "Charging",
+          "MODE_UPDATING": "Updating",
+          "MODE_LOCK": "Locked",
+          "MODE_PAUSE": "Paused",
+          "MODE_MANUAL_MOWING": "Manual mowing",
+          "MODE_UPDATE_SUCCESS": "Update successful",
+          "MODE_OTA_UPGRADE_FAIL": "Update failed",
+          "MODE_JOB_DRAW": "Drawing job",
+          "MODE_OBSTACLE_DRAW": "Drawing obstacles",
+          "MODE_CHANNEL_DRAW": "Drawing channel",
+          "MODE_ERASER_DRAW": "Drawing eraser",
+          "MODE_EDIT_BOUNDARY": "Editing boundary",
+          "MODE_LOCATION_ERROR": "Location error",
+          "MODE_BOUNDARY_JUMP": "Boundary crossed",
+          "MODE_CHARGING_PAUSE": "Charging paused"
+        }
+      },
+      "work_area": {
+        "name": "Arbetsområde"
+      },
+      "maintenance_distance": {
+        "name": "Total körsträcka"
+      },
+      "maintenance_work_time": {
+        "name": "Total arbetstid"
+      },
+      "maintenance_bat_cycles": {
+        "name": "Battericykler",
+        "unit_of_measurement": "cykler"
+      },
+      "non_work_hours": {
+        "name": "Non-work hours"
+      },
+      "rtk_lora": {
+        "name": "LoRa-version"
+      },
+      "rtk_latitude": {
+        "name": "Latitud"
+      },
+      "rtk_longitude": {
+        "name": "Longitud"
+      },
+      "rtk_wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      }
+    },
+    "button": {
+      "start_map_sync": {
+        "name": "Synkronisera kartor"
+      },
+      "start_schedule_sync": {
+        "name": "Synchronize schedules"
+      },
+      "join_webrtc": {
+        "name": "Starta kameran på gräsklipparen"
+      },
+      "resync_rtk_dock": {
+        "name": "Synkronisera RTK och laddstationen"
+      },
+      "release_from_dock": {
+        "name": "Lämna laddstationen"
+      },
+      "emergency_nudge_forward": {
+        "name": "Ett steg framåt"
+      },
+      "emergency_nudge_left": {
+        "name": "Ett steg vänster"
+      },
+      "emergency_nudge_right": {
+        "name": "Ett steg höger"
+      },
+      "emergency_nudge_back": {
+        "name": "Ett steg bakåt"
+      },
+      "cancel_task": {
+        "name": "Avbryt nuvarande uppgift"
+      },
+      "clear_all_mapdata": {
+        "name": "Rensa kartor och områdesnamn"
+      },
+      "relocate_charging_station": {
+        "name": "Flytta laddstation"
+      }
+    },
+    "switch": {
+      "area": {
+        "name": "Område {name}"
+      },
+      "blade_status": {
+        "name": "Knivar på/av"
+      },
+      "is_mow": {
+        "name": "Klippning på/av"
+      },
+      "is_dump": {
+        "name": "Dumpning av gräs på/av"
+      },
+      "is_edge": {
+        "name": "Kantklippning"
+      },
+      "rain_tactics": {
+        "name": "Regndetektering (under klippning) på/av"
+      },
+      "rain_detection": {
+        "name": "Regndetektering (gräsklippare) på/av"
+      },
+      "side_led": {
+        "name": "Sido-LED på/av"
+      },
+      "perimeter_first_on_off": {
+        "name": "Kantklippning först"
+      },
+      "schedule_updates": {
+        "name": "Slå på/av uppdateringar"
+      },
+      "manual_light": {
+        "name": "Manuellt ljus på/av"
+      },
+      "night_light": {
+        "name": "Nattljus på/av"
+      }
+    },
+    "select": {
+      "channel_mode": {
+        "name": "Val klipp mönster",
+        "state": {
+          "single_grid": "Sicksack mönster",
+          "double_grid": "Schack mönster",
+          "segment_grid": "Adaptivt sicksack mönster",
+          "no_grid": "Enbart kantklippning"
+        }
+      },
+      "mowing_laps": {
+        "name": "Antal varv för kantklippning",
+        "state": {
+          "none": "Ingen",
+          "one": "Ett",
+          "two": "Två",
+          "three": "Tre",
+          "four": "Fyra"
+        }
+      },
+      "obstacle_laps": {
+        "name": "Antal varv för kantklippning runt förbjudna zoner",
+        "state": {
+          "none": "Ingen",
+          "one": "Ett",
+          "two": "Två",
+          "three": "Tre",
+          "four": "Fyra"
+        }
+      },
+      "border_mode": {
+        "name": "Klippordning",
+        "state": {
+          "border_first": "Kantklippning först",
+          "grid_first": "Sicksack / Schackbräda först"
+        }
+      },
+      "bypass_mode": {
+        "name": "Val för att undvika hinder",
+        "state": {
+          "direct_touch": "Direkt kontakt",
+          "slow_touch": "Långsam kontakt",
+          "less_touch": "Mindre kontakt",
+          "no_touch": "Ingen kontakt",
+          "sensitive": "Känslig"
+        }
+      },
+      "cutting_angle_mode": {
+        "name": "Val av vinkel för klippning",
+        "state": {
+          "relative_angle": "Optimal",
+          "absolute_angle": "Norr",
+          "random_angle": "Slumpmässig"
+        }
+      },
+      "traversal_mode": {
+        "name": "Förflyttningsläge",
+        "state": {
+          "direct": "Direkt",
+          "follow_perimeter": "Följ kant"
+        }
+      },
+      "turning_mode": {
+        "name": "Vändningsläge",
+        "state": {
+          "multipoint": "Flerpunkt sväng",
+          "zero_turn": "Runt egen axel"
+        }
+      },
+      "cutter_mode": {
+        "name": "Klipphastighet",
+        "state": {
+          "normal": "Medium",
+          "slow": "Långsam",
+          "fast": "Snabb"
+        }
+      }
+    },
+    "number": {
+      "start_progress": {
+        "name": "Starta klippning"
+      },
+      "blade_height": {
+        "name": "Bladens höjd"
+      },
+      "blade_height_inches": {
+        "name": "Bladhöjd (tum)"
+      },
+      "working_speed": {
+        "name": "Arbetshastighet"
+      },
+      "cutting_angle": {
+        "name": "Klipp vinkel"
+      },
+      "path_spacing": {
+        "name": "Avstånd till kant"
+      },
+      "dumping_interval": {
+        "name": "Tömningsfrekvens"
+      },
+      "toward_included_angle": {
+        "name": "Korsningsvinkel"
+      }
+    },
+    "device_tracker": {
+      "name": "Spårning av enhet"
+    }
+  },
+  "selector": {
+    "border_mode": {
+      "options": {
+        "0": "Kantklippning först",
+        "1": "Sicksack/schackbräde först"
+      }
+    },
+    "ultra_wave": {
+      "options": {
+        "0": "Direkt kontakt",
+        "1": "Långsam kontakt",
+        "2": "Mindre kontakt",
+        "10": "Ingen kontakt",
+        "11": "Känslig"
+      }
+    },
+    "channel_mode": {
+      "options": {
+        "0": "Sicksackklippning",
+        "1": "Schackmönstrad klippning",
+        "2": "Adaptiv sicksack klippning",
+        "3": "Endast kantklippning"
+      }
+    },
+    "rain_tactics": {
+      "options": {
+        "0": "Av",
+        "1": "På"
+      }
+    },
+    "toward_mode": {
+      "options": {
+        "0": "Optimal",
+        "1": "Norr",
+        "2": "Slumpmässig vinkel"
+      }
+    },
+    "mowing_laps": {
+      "options": {
+        "0": "Ingen",
+        "1": "Ett varv",
+        "2": "Två varv",
+        "3": "Tre varv",
+        "4": "Fyra varv"
+      }
+    },
+    "obstacle_laps": {
+      "options": {
+        "0": "Ingen",
+        "1": "Ett varv",
+        "2": "Två varv",
+        "3": "Tre varv",
+        "4": "Fyra varv"
+      }
+    }
+  },
+  "services": {
+    "cancel_job": {
+      "name": "Avbryt nuvarande uppgift",
+      "description": "Stoppar gräsklipparen och tar bort aktuell uppgift."
+    },
+    "start_mow": {
+      "name": "Börja klippa",
+      "description": "Starta klippningen med anpassade inställningar.",
+      "fields": {
+        "modify": {
+          "name": "Modify existing job",
+          "description": "Whether to modify an existing job or start a new one."
+        },
+        "is_mow": {
+          "name": "Klipper",
+          "description": "Om klippning är aktiv. (Yuka)."
+        },
+        "is_dump": {
+          "name": "Tömmer",
+          "description": "Om tömning är aktiv. (Yuka)."
+        },
+        "is_edge": {
+          "name": "Kantklippning",
+          "description": "Om kantläge är aktivt. (Yuka)."
+        },
+        "collect_grass_frequency": {
+          "name": "Frekvens för gräsuppsamling",
+          "description": "Frekvens för gräsuppsamling (i kvadratmeter). (Yuka)."
+        },
+        "border_mode": {
+          "name": "Klippordning",
+          "description": "Klippordning (kantklippning först eller rutnät först)."
+        },
+        "job_version": {
+          "name": "Jobbversion",
+          "description": "Jobbversion."
+        },
+        "job_id": {
+          "name": "Jobb-ID",
+          "description": "Jobb-ID."
+        },
+        "speed": {
+          "name": "Hastighet",
+          "description": "Klipphastighet."
+        },
+        "ultra_wave": {
+          "name": "Hinderdetektering",
+          "description": "Läge för att undvika hinder."
+        },
+        "channel_mode": {
+          "name": "Klippmönster",
+          "description": "Klippmönster (sicksack, schackmönster, adaptiv sicksack eller endast kantklippning)."
+        },
+        "channel_width": {
+          "name": "Spårbredd",
+          "description": "Bredd på klippspåret (i cm)."
+        },
+        "rain_tactics": {
+          "name": "Regndetektering",
+          "description": "Regndetektering."
+        },
+        "blade_height": {
+          "name": "Bladens höjd",
+          "description": "Höjd på bladet."
+        },
+        "toward": {
+          "name": "Startvinkel på vägen",
+          "description": "Startriktning för klippning."
+        },
+        "toward_included_angle": {
+          "name": "Korsningsvinkel",
+          "description": "När du väljer rutnät ändra den andra vinkeln (standard är 90 grader)."
+        },
+        "toward_mode": {
+          "name": "Klippvinkelläge",
+          "description": "Riktningen för gräsklippningen."
+        },
+        "mowing_laps": {
+          "name": "Antal varv kantklippning",
+          "description": "Antal varv runt klippområdets kant."
+        },
+        "obstacle_laps": {
+          "name": "Varv för kantklippning i förbjudna zoner",
+          "description": "Antal varv runt förbjudna zoner."
+        },
+        "start_progress": {
+          "name": "Starta uppgift",
+          "description": "Start procent uppgift."
+        },
+        "areas": {
+          "name": "Val av område",
+          "description": "Lista över områden att klippa (representeras som heltal)."
+        }
+      }
+    },
+    "start_stop_blades": {
+      "name": "Starta eller stoppa knivar",
+      "description": "Starta eller stoppa knivarna manuellt.",
+      "fields": {
+        "start_stop": {
+          "name": "Starta eller stoppa",
+          "description": "Om knivar är på eller av."
+        },
+        "blade_height": {
+          "name": "Klipphöjd",
+          "description": "Höjd på knivarna."
+        }
+      }
+    },
+    "set_non_work_hours": {
+      "name": "Set non-work hours",
+      "description": "Set the hours when the mower is not working.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "Start time of the non-work hours."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "End time of the non-work hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_ready": {
+      "message": "Enheten är inte färdig."
+    },
+    "pause_failed": {
+      "message": "Det gick inte att pausa gräsklipparen."
+    },
+    "resume_failed": {
+      "message": "Det gick inte att återuppta gräsklipparen."
+    },
+    "start_failed": {
+      "message": "Det gick inte att starta gräsklipparen."
+    },
+    "dock_failed": {
+      "message": "Det gick inte att skicka gräsklipparen till laddstationen."
+    },
+    "dock_cancel_failed": {
+      "message": "Det gick inte att stoppa gräsklipparen återvänder till laddstationen."
+    },
+    "command_failed": {
+      "message": "Det gick inte att skicka kommandot till gräsklipparen."
+    }
+  }
+}

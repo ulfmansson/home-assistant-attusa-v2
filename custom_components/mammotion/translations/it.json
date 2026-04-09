@@ -1,0 +1,580 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Il dispositivo è già configurato",
+      "already_in_progress": "La configurazione è già in corso",
+      "no_devices_found": "Impossibile trovare il dispositivo",
+      "no_devices_found_in_account": "Nessun dispositivo presente nel tuo account",
+      "bluetooth_and_account_mismatch": "Dispositivo Bluetooth non trovato nel tuo account",
+      "no_longer_present": "Il dispositivo non è più presente",
+      "not_supported": "Dispositivo non supportato",
+      "reconfigure_successful": "Riconfigurazione avvenuta con successo"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Configura {name}",
+        "data": {
+          "stay_connected_bluetooth": "Mantieni Bluetooth connesso"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "use_wifi": "Usa Wi-Fi",
+          "account_name": "Email o numero di conto Mammotion",
+          "password": "Password dell'account Mammotion"
+        }
+      },
+      "user": {
+        "data": {
+          "address": "Dispositivo",
+          "stay_connected_bluetooth": "Mantieni Bluetooth connesso"
+        },
+        "description": "Seleziona il tuo tagliaerba"
+      },
+      "wifi": {
+        "data": {
+          "use_wifi": "Usa Wi-Fi (deseleziona e invia per utilizzare il Bluetooth)",
+          "account_name": "Email o numero di conto Mammotion",
+          "password": "Password dell'account Mammotion"
+        },
+        "title": "Connetti al Wi-Fi",
+        "description": "Inserisci l'email o l'id del tuo account Mammotion e la password"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "title": "Aggiorna Configurazione",
+          "stay_connected_bluetooth": "Mantieni Bluetooth connesso"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "error_1_message": {
+        "name": "Ultimo errore"
+      },
+      "error_1_time": {
+        "name": "Data ultimo errore"
+      },
+      "error_1_code": {
+        "name": "Codice ultimo errore"
+      },
+      "battery_percent": {
+        "name": "Batteria"
+      },
+      "ble_rssi": {
+        "name": "BLE RSSI"
+      },
+      "camera_brightness": {
+        "name": "Luminosità della fotocamera"
+      },
+      "wifi_rssi": {
+        "name": "WiFi RSSI"
+      },
+      "mnet_rssi": {
+        "name": "RSSI SIM"
+      },
+      "connect_type": {
+        "name": "Connessione"
+      },
+      "gps_stars": {
+        "name": "Satelliti (Robot)"
+      },
+      "blade_height": {
+        "name": "Altezza lama"
+      },
+      "area": {
+        "name": "Zona"
+      },
+      "mowing_speed": {
+        "name": "Velocità di taglio"
+      },
+      "progress": {
+        "name": "Progresso"
+      },
+      "total_time": {
+        "name": "Tempo totale"
+      },
+      "elapsed_time": {
+        "name": "Tempo trascorso"
+      },
+      "left_time": {
+        "name": "Tempo rimanente"
+      },
+      "l1_satellites": {
+        "name": "Satelliti L1 (Co-Viewing)"
+      },
+      "l2_satellites": {
+        "name": "Satelliti L2 (Co-Viewing)"
+      },
+      "position_mode": {
+        "name": "Posizione RTK"
+      },
+      "position_type": {
+        "name": "Tipo di posizionamento",
+        "state": {
+          "AREA_BORDER_ON": "Sul perimetro",
+          "AREA_INSIDE": "Nell'area",
+          "AREA_OUT": "Fuori dall'area",
+          "CHANNEL_AREA_OVERLAP": "Percorso sovrapposto",
+          "CHANNEL_ON": "Sul percorso",
+          "CHARGE_ON": "Alla stazione di ricarica",
+          "DUMPING_AREA_INSIDE": "Nell'area di scarico",
+          "DUMPING_OUTSIDE": "Fuori dall'area di scarico",
+          "ABNORMAL_POSITIONING": "Errore di posizione",
+          "NO_AREAS": "Nessuna area definita",
+          "OBS_ON": "All'ostacolo",
+          "TURN_AREA_INSIDE": "Nell'area di svolta",
+          "VIRTUAL_INSIDE": "Nell'area virtuale"
+        }
+      },
+      "activity_mode": {
+        "name": "Modalità attività",
+        "state": {
+          "MODE_NOT_ACTIVE": "Inattivo",
+          "MODE_ONLINE": "Online",
+          "MODE_OFFLINE": "Offline",
+          "MODE_DISABLE": "Disabilitato",
+          "MODE_INITIALIZATION": "Inizializzazione",
+          "MODE_READY": "Pronto",
+          "MODE_WORKING": "In funzione",
+          "MODE_RETURNING": "Di ritorno",
+          "MODE_CHARGING": "In carica",
+          "MODE_UPDATING": "Aggiornamento",
+          "MODE_LOCK": "Bloccato",
+          "MODE_PAUSE": "In pausa",
+          "MODE_MANUAL_MOWING": "Taglio manuale",
+          "MODE_UPDATE_SUCCESS": "Aggiornamento riuscito",
+          "MODE_OTA_UPGRADE_FAIL": "Aggiornamento fallito",
+          "MODE_JOB_DRAW": "Disegno attività",
+          "MODE_OBSTACLE_DRAW": "Disegno ostacoli",
+          "MODE_CHANNEL_DRAW": "Disegno corridoio",
+          "MODE_ERASER_DRAW": "Cancellino da disegno",
+          "MODE_EDIT_BOUNDARY": "Modifica del confine",
+          "MODE_LOCATION_ERROR": "Errore di posizione",
+          "MODE_BOUNDARY_JUMP": "Confine attraversato",
+          "MODE_CHARGING_PAUSE": "Ricarica in pausa"
+        }
+      },
+      "work_area": {
+        "name": "Area di lavoro"
+      },
+      "maintenance_distance": {
+        "name": "Chilometraggio totale"
+      },
+      "maintenance_work_time": {
+        "name": "Durata del compito"
+      },
+      "maintenance_bat_cycles": {
+        "name": "Cicli della batteria",
+        "unit_of_measurement": "Cicli batteria"
+      },
+      "non_work_hours": {
+        "name": "Ore non lavorative"
+      },
+      "rtk_lora": {
+        "name": "Versione LoRa"
+      },
+      "rtk_latitude": {
+        "name": "Latitudine"
+      },
+      "rtk_longitude": {
+        "name": "Longitudine"
+      },
+      "rtk_wifi_rssi": {
+        "name": "WiFi RSSI"
+      }
+    },
+    "button": {
+      "start_map_sync": {
+        "name": "Sincronizza mappe"
+      },
+      "start_schedule_sync": {
+        "name": "Sincronizza programmi"
+      },
+      "join_webrtc": {
+        "name": "Avvia telecamera del tosaerba"
+      },
+      "resync_rtk_dock": {
+        "name": "Sincronizza base e RTK"
+      },
+      "release_from_dock": {
+        "name": "Esci dalla base"
+      },
+      "emergency_nudge_forward": {
+        "name": "Muovi avanti"
+      },
+      "emergency_nudge_left": {
+        "name": "Muovi a sinistra"
+      },
+      "emergency_nudge_right": {
+        "name": "Muovi a destra"
+      },
+      "emergency_nudge_back": {
+        "name": "Muovi indietro"
+      },
+      "cancel_task": {
+        "name": "Annulla l'attività corrente"
+      },
+      "clear_all_mapdata": {
+        "name": "Cancella nomi di mappe e aree"
+      },
+      "relocate_charging_station": {
+        "name": "Riposiziona stazione di ricarica"
+      }
+    },
+    "switch": {
+      "area": {
+        "name": "Zona {name}"
+      },
+      "blade_status": {
+        "name": "Lame On/Off"
+      },
+      "is_mow": {
+        "name": "Taglio On/Off"
+      },
+      "is_dump": {
+        "name": "Scarico erba On/Off"
+      },
+      "is_edge": {
+        "name": "Taglio dei bordi"
+      },
+      "rain_tactics": {
+        "name": "Rilevazione pioggia (durante la falciatura) On/Off"
+      },
+      "rain_detection": {
+        "name": "Rilevamento pioggia (Tosaerba) On/Off"
+      },
+      "side_led": {
+        "name": "LED laterale On/Off"
+      },
+      "perimeter_first_on_off": {
+        "name": "Taglio perimetro"
+      },
+      "schedule_updates": {
+        "name": "Attivare/Disattivare Gli aggiornamenti"
+      },
+      "manual_light": {
+        "name": "Attivazione/disattivazione luce manuale"
+      },
+      "night_light": {
+        "name": "Luce notturna accesa/spenta"
+      }
+    },
+    "select": {
+      "channel_mode": {
+        "name": "Modalità di taglio",
+        "state": {
+          "single_grid": "Percorso Zigzag",
+          "double_grid": "Percorso Scacchiera",
+          "segment_grid": "Percorso Adattivo A Zigzag",
+          "no_grid": "Solo Perimetro"
+        }
+      },
+      "mowing_laps": {
+        "name": "Numeri di giri perimetrali",
+        "state": {
+          "none": "Nessuno",
+          "one": "Uno",
+          "two": "Due",
+          "three": "Tre",
+          "four": "Quattro"
+        }
+      },
+      "obstacle_laps": {
+        "name": "Numeri di giri zone No-go",
+        "state": {
+          "none": "Nessuno",
+          "one": "Uno",
+          "two": "Due",
+          "three": "Tre",
+          "four": "Quattro"
+        }
+      },
+      "border_mode": {
+        "name": "Ordine di taglio",
+        "state": {
+          "border_first": "Taglia prima il perimetro",
+          "grid_first": "ZigZag / Scacchiera prima"
+        }
+      },
+      "bypass_mode": {
+        "name": "Modalità di prevenzione degli ostacoli",
+        "state": {
+          "direct_touch": "Tocco diretto",
+          "slow_touch": "Tocco lento",
+          "less_touch": "Meno tocco",
+          "no_touch": "Nessun tocco",
+          "sensitive": "Sensibile"
+        }
+      },
+      "cutting_angle_mode": {
+        "name": "Modalità angolo di taglio tracciato",
+        "state": {
+          "relative_angle": "Angolo relativo",
+          "absolute_angle": "Angolo assoluto",
+          "random_angle": "Angolo casuale"
+        }
+      },
+      "traversal_mode": {
+        "name": "Modalità di attraversamento",
+        "state": {
+          "direct": "Diretto",
+          "follow_perimeter": "Segui il perimetro"
+        }
+      },
+      "turning_mode": {
+        "name": "Modalità di svolta",
+        "state": {
+          "multipoint": "Svolta multipunto",
+          "zero_turn": "Svolta zero"
+        }
+      },
+      "cutter_mode": {
+        "name": "Velocità di taglio",
+        "state": {
+          "normal": "Medio",
+          "slow": "Lento",
+          "fast": "Veloce"
+        }
+      }
+    },
+    "number": {
+      "start_progress": {
+        "name": "Avanzamento iniziale"
+      },
+      "blade_height": {
+        "name": "Altezza della lama"
+      },
+      "blade_height_inches": {
+        "name": "Altezza lama (pollici)"
+      },
+      "working_speed": {
+        "name": "Velocità di lavoro"
+      },
+      "cutting_angle": {
+        "name": "Angolo Tracciato Di Taglio"
+      },
+      "path_spacing": {
+        "name": "Spaziatura Percorso"
+      },
+      "dumping_interval": {
+        "name": "Frequenza scarico erba"
+      },
+      "toward_included_angle": {
+        "name": "Angolo Di Attraversamento"
+      }
+    },
+    "device_tracker": {
+      "name": "Tracciamento del dispositivo"
+    }
+  },
+  "selector": {
+    "border_mode": {
+      "options": {
+        "0": "Prima il perimetro",
+        "1": "ZigZag/scacchiera prima"
+      }
+    },
+    "ultra_wave": {
+      "options": {
+        "0": "Tocco diretto",
+        "1": "Tocco lento",
+        "2": "Meno tocco",
+        "10": "Nessun tocco",
+        "11": "Sensibile"
+      }
+    },
+    "channel_mode": {
+      "options": {
+        "0": "Percorso a zigzag",
+        "1": "Percorso a scacchiera",
+        "2": "Percorso a zigzag adattivo",
+        "3": "Solo perimetro"
+      }
+    },
+    "rain_tactics": {
+      "options": {
+        "0": "Spento",
+        "1": "Acceso"
+      }
+    },
+    "toward_mode": {
+      "options": {
+        "0": "Angolo relativo",
+        "1": "Angolo assoluto",
+        "2": "Angolo casuale"
+      }
+    },
+    "mowing_laps": {
+      "options": {
+        "0": "Nessuno",
+        "1": "Un giro",
+        "2": "Due giri",
+        "3": "Tre giri",
+        "4": "Quattro giri"
+      }
+    },
+    "obstacle_laps": {
+      "options": {
+        "0": "Nessuno",
+        "1": "Un giro",
+        "2": "Due giri",
+        "3": "Tre giri",
+        "4": "Quattro giri"
+      }
+    }
+  },
+  "services": {
+    "cancel_job": {
+      "name": "Annulla l'attività corrente",
+      "description": "Ferma la falciatrice e cancella l'attività corrente."
+    },
+    "start_mow": {
+      "name": "Inizia a tagliare",
+      "description": "Avvia l'operazione di taglio con impostazioni personalizzate.",
+      "fields": {
+        "modify": {
+          "name": "Modify existing job",
+          "description": "Whether to modify an existing job or start a new one."
+        },
+        "is_mow": {
+          "name": "Sta tagliando",
+          "description": "Se la falciatura è attiva. (Yuka)."
+        },
+        "is_dump": {
+          "name": "Sta scaricando l'erba",
+          "description": "Se lo scarico dell'erba è attivo. (Yuka)."
+        },
+        "is_edge": {
+          "name": "Rasatura dei bordi",
+          "description": "Se la modalità bordo è attiva. (Yuka)."
+        },
+        "collect_grass_frequency": {
+          "name": "Frequenza Di Raccolta Erba",
+          "description": "Frequenza di raccolta dell'erba (in metri quadrati). (Yuka)."
+        },
+        "border_mode": {
+          "name": "Ordine di taglio",
+          "description": "Ordine tracciato (prima perimetro o griglia)."
+        },
+        "job_version": {
+          "name": "Versione Job",
+          "description": "Versione lavoro."
+        },
+        "job_id": {
+          "name": "Id Lavoro",
+          "description": "Id Lavoro."
+        },
+        "speed": {
+          "name": "Velocità",
+          "description": "Velocità di falciatura."
+        },
+        "ultra_wave": {
+          "name": "Rilevamento Degli Ostacoli",
+          "description": "Modalità Evitamento Ostacoli."
+        },
+        "channel_mode": {
+          "name": "Modalità Tracciato Di Taglio",
+          "description": "Percorso di taglio (solo zigzag, scacchiera, zigzag adattivo o perimetro)."
+        },
+        "channel_width": {
+          "name": "Larghezza Tracciato",
+          "description": "Larghezza del percorso di falciatura (in cm)."
+        },
+        "rain_tactics": {
+          "name": "Rilevamento Pioggia",
+          "description": "Rilevamento pioggia."
+        },
+        "blade_height": {
+          "name": "Altezza Lama",
+          "description": "Altezza della lama."
+        },
+        "toward": {
+          "name": "Angolo Tracciato Iniziale",
+          "description": "Direzione di partenza per falciatura."
+        },
+        "toward_included_angle": {
+          "name": "Angolo Di Attraversamento",
+          "description": "Quando si seleziona la griglia cambiare il secondo angolo (predefinito è 90 gradi)."
+        },
+        "toward_mode": {
+          "name": "Modalità Angolo Di Taglio",
+          "description": "Direzione angolare del falcio."
+        },
+        "mowing_laps": {
+          "name": "Numero di giri sul perimetro",
+          "description": "Numero di giri attorno al perimetro dell'area di falciatura."
+        },
+        "obstacle_laps": {
+          "name": "Numero di giri sulle zone No-go",
+          "description": "Numero di giri intorno alle zone No-go."
+        },
+        "start_progress": {
+          "name": "Avvia Progresso",
+          "description": "Inizio percentuale di progresso."
+        },
+        "areas": {
+          "name": "Selezione Area",
+          "description": "Elenco di aree da tagliare(rappresentati come interi)."
+        }
+      }
+    },
+    "start_stop_blades": {
+      "name": "Avvia o ferma lame",
+      "description": "Avvia o arresta le lame manualmente.",
+      "fields": {
+        "start_stop": {
+          "name": "Avvia o arresta",
+          "description": "Se le lame sono accese o spente."
+        },
+        "blade_height": {
+          "name": "Altezza della lama",
+          "description": "Altezza della lama."
+        }
+      }
+    },
+    "set_non_work_hours": {
+      "name": "Set non-work hours",
+      "description": "Set the hours when the mower is not working.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "Start time of the non-work hours."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "End time of the non-work hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_ready": {
+      "message": "Il dispositivo non è pronto."
+    },
+    "pause_failed": {
+      "message": "Impossibile mettere in pausa il rasaerba."
+    },
+    "resume_failed": {
+      "message": "Impossibile riavviare il rasaerba."
+    },
+    "start_failed": {
+      "message": "Impossibile avviare il rasaerba."
+    },
+    "dock_failed": {
+      "message": "Impossibile inviare il rasaerba alla base."
+    },
+    "dock_cancel_failed": {
+      "message": "Impossibile interrompere il ritorno del falciatore al dock."
+    },
+    "command_failed": {
+      "message": "Impossibile inviare il comando al rasaerba."
+    }
+  }
+}

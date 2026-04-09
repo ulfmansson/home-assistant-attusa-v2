@@ -1,0 +1,38 @@
+- id: '1761555841829'
+  name: Vintertält - värme på
+  entities:
+    switch.shellyoutdoorsg3_e4b063db7b90:
+      friendly_name: Byggfläkt vintertält
+      state: 'on'
+  metadata:
+    switch.shellyoutdoorsg3_e4b063db7b90:
+      entity_only: true
+- id: '1761555867291'
+  name: Vintertält - värme av
+  entities:
+    switch.shellyoutdoorsg3_e4b063db7b90:
+      friendly_name: Byggfläkt vintertält
+      state: 'off'
+  metadata:
+    switch.shellyoutdoorsg3_e4b063db7b90:
+      entity_only: true
+- id: '1761914608910'
+  name: Skrubb - tänd
+  entities:
+    switch.socket_and_energy_meter_3:
+      friendly_name: Strömbrytare - lampa
+      state: 'on'
+  metadata:
+    switch.socket_and_energy_meter_3:
+      entity_only: true
+- id: '1767860180654'
+  name: Pooluppvärming på
+  entities:
+    input_boolean.pool_heating_on:
+      editable: false
+      icon: mdi:vacation
+      friendly_name: Pool heating on
+      state: 'on'
+  metadata:
+    input_boolean.pool_heating_on:
+      entity_only: true

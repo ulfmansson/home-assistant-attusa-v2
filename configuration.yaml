@@ -1,0 +1,109 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+input_number:
+  max_price_electricity:
+    name: Högsta elpris för uppvärmning
+    min: 0
+    max: 500
+    step: 1
+    unit_of_measurement: "öre/kWh"
+    icon: mdi:currency-usd
+
+input_boolean:
+  away:
+    name: Borta
+    icon: mdi:vacation
+  pool_heating_on:
+    name: Pool heating on
+    icon: mdi:vacation
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+visonicalarm:
+  host: connect.tycomonitor.com
+  panel_id: 190606350811
+  user_code: 9002
+  app_id: 73079a8f-fcfb-416c-a88c-6a088ec6d8f5
+  user_email: "u_mansson@hotmail.com"
+  user_password: "jZgxEdEkMWBoUJq8+"
+  partition: -1
+  no_pin_required: False
+influxdb:
+  api_version: 1
+  host: 1bd4a9fb-victoria-metrics
+  port: 8428
+  max_retries: 3
+  measurement_attr: entity_id
+  tags_attributes:
+    - friendly_name
+    - unit_of_measurement
+  ignore_attributes:
+    - icon
+    - source
+    - options
+    - editable
+    - min
+    - max
+    - step
+    - mode
+    - marker_type
+    - preset_modes
+    - supported_features
+    - supported_color_modes
+    - effect_list
+    - attribution
+    - assumed_state
+    - state_open
+    - state_closed
+    - writable
+    - stateExtra
+    - event
+    - friendly_name
+    - device_class
+    - state_class
+    - ip_address
+    - device_file
+    - unit_of_measurement
+    - unitOfMeasure
+    - color_mode
+    - hs_color
+    - rgb_color
+    - xy_color
+    - hvac_action
+    - value
+    - writeable
+    - attribution
+    - dataCorrect
+    - dayname
+  include:
+    domains:
+      - sensor
+      - binary_sensor
+      - light
+      - switch
+      - cover
+      - climate
+      - input_boolean
+      - input_select
+      - number
+      - lock
+      - weather
+  exclude:
+    entity_globs:
+      - sensor.clock*
+      - sensor.date*
+      - sensor.glances*
+      - sensor.time*
+      - sensor.uptime*
+      - sensor.dwd_weather_warnings_*
+      - weather.weatherstation
+      - binary_sensor.*_smartphone_*
+      - sensor.*_smartphone_*
+      - sensor.adguard_home_*
+      - binary_sensor.*_internet_access

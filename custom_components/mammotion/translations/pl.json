@@ -1,0 +1,580 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Urządzenie jest już skonfigurowane",
+      "already_in_progress": "Proces konfiguracji już trwa",
+      "no_devices_found": "Nie znaleziono żadnych urządzeń",
+      "no_devices_found_in_account": "Na Twoim koncie nie ma żadnych urządzeń",
+      "bluetooth_and_account_mismatch": "Na Twoim koncie nie znaleziono żadnego urządzenia Bluetooth",
+      "no_longer_present": "Urządzenie nie jest już dostępne",
+      "not_supported": "Urządzenie nie jest obsługiwane",
+      "reconfigure_successful": "Ponowna konfiguracja zakończona powodzeniem"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Skonfiguruj {name}",
+        "data": {
+          "stay_connected_bluetooth": "Utrzymuj połączenie Bluetooth"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "use_wifi": "Użyj Wi-Fi",
+          "account_name": "E-mail lub numer konta Mammotion",
+          "password": "Hasło do konta Mammotion"
+        }
+      },
+      "user": {
+        "data": {
+          "address": "Urządzenie",
+          "stay_connected_bluetooth": "Utrzymuj połączenie Bluetooth"
+        },
+        "description": "Wybierz swoją kosiarkę"
+      },
+      "wifi": {
+        "data": {
+          "use_wifi": "Użyj Wi-Fi",
+          "account_name": "E-mail lub numer konta Mammotion",
+          "password": "Hasło do konta Mammotion"
+        },
+        "title": "Połącz z Wi-Fi",
+        "description": "Wprowadź adres e-mail lub identyfikator oraz hasło do swojego konta Mammotion"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "title": "Aktualizuj konfigurację",
+          "stay_connected_bluetooth": "Użyj połączenia Bluetooth"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "error_1_message": {
+        "name": "Last error"
+      },
+      "error_1_time": {
+        "name": "Last error time"
+      },
+      "error_1_code": {
+        "name": "Last error code"
+      },
+      "battery_percent": {
+        "name": "Bateria"
+      },
+      "ble_rssi": {
+        "name": "BLE RSSI"
+      },
+      "camera_brightness": {
+        "name": "Jasność kamery"
+      },
+      "wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      },
+      "mnet_rssi": {
+        "name": "Jakość połączenia mobilnego"
+      },
+      "connect_type": {
+        "name": "Połączenie"
+      },
+      "gps_stars": {
+        "name": "Satelity (Robot)"
+      },
+      "blade_height": {
+        "name": "Wysokość koszenia"
+      },
+      "area": {
+        "name": "Obszar"
+      },
+      "mowing_speed": {
+        "name": "Prędkość koszenia"
+      },
+      "progress": {
+        "name": "Postęp"
+      },
+      "total_time": {
+        "name": "Całkowity czas"
+      },
+      "elapsed_time": {
+        "name": "Miniony czas"
+      },
+      "left_time": {
+        "name": "Pozostały czas"
+      },
+      "l1_satellites": {
+        "name": "Satelity L1 (wspólne oglądanie)"
+      },
+      "l2_satellites": {
+        "name": "Satelity L2 (wspólne oglądanie)"
+      },
+      "position_mode": {
+        "name": "Pozycjonowanie RTK"
+      },
+      "position_type": {
+        "name": "Stan urządzenia",
+        "state": {
+          "AREA_BORDER_ON": "At perimeter",
+          "AREA_INSIDE": "Inside area",
+          "AREA_OUT": "Outside area",
+          "CHANNEL_AREA_OVERLAP": "Path area overlap",
+          "CHANNEL_ON": "On path",
+          "CHARGE_ON": "At charging station",
+          "DUMPING_AREA_INSIDE": "In dump area",
+          "DUMPING_OUTSIDE": "Outside dump area",
+          "ABNORMAL_POSITIONING": "Position error",
+          "NO_AREAS": "No areas defined",
+          "OBS_ON": "At obstacle",
+          "TURN_AREA_INSIDE": "In turn area",
+          "VIRTUAL_INSIDE": "In virtual area"
+        }
+      },
+      "activity_mode": {
+        "name": "Stan pracy",
+        "state": {
+          "MODE_NOT_ACTIVE": "Not active",
+          "MODE_ONLINE": "Online",
+          "MODE_OFFLINE": "Offline",
+          "MODE_DISABLE": "Disabled",
+          "MODE_INITIALIZATION": "Initializing",
+          "MODE_READY": "Ready",
+          "MODE_WORKING": "Working",
+          "MODE_RETURNING": "Returning",
+          "MODE_CHARGING": "Charging",
+          "MODE_UPDATING": "Updating",
+          "MODE_LOCK": "Locked",
+          "MODE_PAUSE": "Paused",
+          "MODE_MANUAL_MOWING": "Manual mowing",
+          "MODE_UPDATE_SUCCESS": "Update successful",
+          "MODE_OTA_UPGRADE_FAIL": "Update failed",
+          "MODE_JOB_DRAW": "Drawing job",
+          "MODE_OBSTACLE_DRAW": "Drawing obstacles",
+          "MODE_CHANNEL_DRAW": "Drawing channel",
+          "MODE_ERASER_DRAW": "Drawing eraser",
+          "MODE_EDIT_BOUNDARY": "Editing boundary",
+          "MODE_LOCATION_ERROR": "Location error",
+          "MODE_BOUNDARY_JUMP": "Boundary crossed",
+          "MODE_CHARGING_PAUSE": "Charging paused"
+        }
+      },
+      "work_area": {
+        "name": "Obszar roboczy"
+      },
+      "maintenance_distance": {
+        "name": "Całkowity przebieg"
+      },
+      "maintenance_work_time": {
+        "name": "Czas trwania zadania"
+      },
+      "maintenance_bat_cycles": {
+        "name": "Cykle baterii",
+        "unit_of_measurement": "cykle"
+      },
+      "non_work_hours": {
+        "name": "Non-work hours"
+      },
+      "rtk_lora": {
+        "name": "LoRa version"
+      },
+      "rtk_latitude": {
+        "name": "Latitude"
+      },
+      "rtk_longitude": {
+        "name": "Longitude"
+      },
+      "rtk_wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      }
+    },
+    "button": {
+      "start_map_sync": {
+        "name": "Synchronizuj mapy"
+      },
+      "start_schedule_sync": {
+        "name": "Synchronize schedules"
+      },
+      "join_webrtc": {
+        "name": "Start camera on mower"
+      },
+      "resync_rtk_dock": {
+        "name": "Zsynchronizuj RTK i stację ładującą"
+      },
+      "release_from_dock": {
+        "name": "Oddokuj"
+      },
+      "emergency_nudge_forward": {
+        "name": "Awaryjne ruszenie do przodu"
+      },
+      "emergency_nudge_left": {
+        "name": "Awaryjne ruszenie w lewo"
+      },
+      "emergency_nudge_right": {
+        "name": "Awaryjne ruszenie w prawo"
+      },
+      "emergency_nudge_back": {
+        "name": "Awaryjne ruszenie do tył"
+      },
+      "cancel_task": {
+        "name": "Anuluj bieżące zadanie"
+      },
+      "clear_all_mapdata": {
+        "name": "Wyczyść mapy i nazwy obszarów"
+      },
+      "relocate_charging_station": {
+        "name": "Relocate charging station"
+      }
+    },
+    "switch": {
+      "area": {
+        "name": "Obszar {name}"
+      },
+      "blade_status": {
+        "name": "Ostrza wł/wył"
+      },
+      "is_mow": {
+        "name": "Koszenie wł/wył"
+      },
+      "is_dump": {
+        "name": "Wysypywanie trawy wł/wył"
+      },
+      "is_edge": {
+        "name": "Cięcie krawędzi"
+      },
+      "rain_tactics": {
+        "name": "Rain detection (during mow) On/Off"
+      },
+      "rain_detection": {
+        "name": "Rain detection (Mower) On/Off"
+      },
+      "side_led": {
+        "name": "Boczna dioda LED wł/wył"
+      },
+      "perimeter_first_on_off": {
+        "name": "Najpierw obwód"
+      },
+      "schedule_updates": {
+        "name": "Turn Updates On/Off"
+      },
+      "manual_light": {
+        "name": "Manual light on/off"
+      },
+      "night_light": {
+        "name": "Night light on/off"
+      }
+    },
+    "select": {
+      "channel_mode": {
+        "name": "Tryb cięcia",
+        "state": {
+          "single_grid": "Pojedyncza siatka",
+          "double_grid": "Podwójna siatka",
+          "segment_grid": "Siatka mieszana/segmentowa",
+          "no_grid": "Brak siatki"
+        }
+      },
+      "mowing_laps": {
+        "name": "Koszenie obwodu",
+        "state": {
+          "none": "Nie koś",
+          "one": "Jeden raz",
+          "two": "Dwa razy",
+          "three": "Trzy razy",
+          "four": "Cztery razy"
+        }
+      },
+      "obstacle_laps": {
+        "name": "Koszenie stref zakazanych",
+        "state": {
+          "none": "Nie koś",
+          "one": "Jeden raz",
+          "two": "Dwa razy",
+          "three": "Trzy razy",
+          "four": "Cztery razy"
+        }
+      },
+      "border_mode": {
+        "name": "Kolejność wykonania ścieżki",
+        "state": {
+          "border_first": "Najpierw obwód",
+          "grid_first": "Najpierw siatka"
+        }
+      },
+      "bypass_mode": {
+        "name": "Tryb wykrywania przeszkód",
+        "state": {
+          "direct_touch": "Bezpośredne dotknięcie",
+          "slow_touch": "Wolne dotknięcie",
+          "less_touch": "Mniej dotyku",
+          "no_touch": "Brak dotyku",
+          "sensitive": "Czułe"
+        }
+      },
+      "cutting_angle_mode": {
+        "name": "Kąt cięcia siatki",
+        "state": {
+          "relative_angle": "Kąt względny",
+          "absolute_angle": "Kąt bezwzględny",
+          "random_angle": "Kąt losowy"
+        }
+      },
+      "traversal_mode": {
+        "name": "Tryb przejazdu",
+        "state": {
+          "direct": "Bezpośredni",
+          "follow_perimeter": "Podążaj po obwodzie"
+        }
+      },
+      "turning_mode": {
+        "name": "Tryb zawracania",
+        "state": {
+          "multipoint": "Zawracanie wielopunktowe",
+          "zero_turn": "Zawracanie w miejscu"
+        }
+      },
+      "cutter_mode": {
+        "name": "Cutter Speed",
+        "state": {
+          "normal": "Medium",
+          "slow": "Slow",
+          "fast": "Fast"
+        }
+      }
+    },
+    "number": {
+      "start_progress": {
+        "name": "Rozpocznij koszenie przy x% postępie"
+      },
+      "blade_height": {
+        "name": "Wysokość cięcia"
+      },
+      "blade_height_inches": {
+        "name": "Wysokość ostrza (cale)"
+      },
+      "working_speed": {
+        "name": "Prędkość robocza"
+      },
+      "cutting_angle": {
+        "name": "Kąt cięcia"
+      },
+      "path_spacing": {
+        "name": "Odległość między ścieżkami"
+      },
+      "dumping_interval": {
+        "name": "Częstotliwość zrzutu"
+      },
+      "toward_included_angle": {
+        "name": "Kąt skrzyżowania"
+      }
+    },
+    "device_tracker": {
+      "name": "Śledzenie urządzenia"
+    }
+  },
+  "selector": {
+    "border_mode": {
+      "options": {
+        "0": "Najpierw obwód",
+        "1": "Najpierw siatka"
+      }
+    },
+    "ultra_wave": {
+      "options": {
+        "0": "Bezpośrednie dotknięcie",
+        "1": "Wolne dotknięcie",
+        "2": "Mniej dotyku",
+        "10": "Brak dotyku",
+        "11": "Czułe"
+      }
+    },
+    "channel_mode": {
+      "options": {
+        "0": "Pojedyncza siatka",
+        "1": "Podwójna siatka",
+        "2": "Siatka mieszana/segmentowa",
+        "3": "Brak siatki"
+      }
+    },
+    "rain_tactics": {
+      "options": {
+        "0": "Wyłączone",
+        "1": "Włączone"
+      }
+    },
+    "toward_mode": {
+      "options": {
+        "0": "Kąt względny",
+        "1": "Kąt bezwzględny",
+        "2": "Kąt losowy"
+      }
+    },
+    "mowing_laps": {
+      "options": {
+        "0": "Nie koś",
+        "1": "Jeden raz",
+        "2": "Dwa razy",
+        "3": "Trzy razy",
+        "4": "Cztery razy"
+      }
+    },
+    "obstacle_laps": {
+      "options": {
+        "0": "Nie koś",
+        "1": "Jeden raz",
+        "2": "Dwa razy",
+        "3": "Trzy razy",
+        "4": "Cztery razy"
+      }
+    }
+  },
+  "services": {
+    "cancel_job": {
+      "name": "Anuluj bieżące zadanie",
+      "description": "Zatrzymuje kosiarkę i usuwa bieżące zadanie."
+    },
+    "start_mow": {
+      "name": "Rozpocznij wysiewanie",
+      "description": "Rozpocznij operację kojenia z ustawieniami niestandardowymi.",
+      "fields": {
+        "modify": {
+          "name": "Modify existing job",
+          "description": "Whether to modify an existing job or start a new one."
+        },
+        "is_mow": {
+          "name": "Jest siew",
+          "description": "Czy koszenie jest aktywne. (Yuka)."
+        },
+        "is_dump": {
+          "name": "Dumping",
+          "description": "Czy opróżnianie trawy jest aktywne. (Yuka)."
+        },
+        "is_edge": {
+          "name": "Kosiarka krawędzi",
+          "description": "Czy tryb krawędziowy jest aktywny. (Yuka)."
+        },
+        "collect_grass_frequency": {
+          "name": "Częstotliwość zbierania trawy",
+          "description": "Częstotliwość zbierania trawy (w metrach kwadratowych). (Yuka)."
+        },
+        "border_mode": {
+          "name": "Kolejność ruchów",
+          "description": "Kolejność ścieżki (najpierw Perimeter lub siatka)."
+        },
+        "job_version": {
+          "name": "Wersja zadania",
+          "description": "Wersja pracy."
+        },
+        "job_id": {
+          "name": "ID Zadania",
+          "description": "ID Zadania."
+        },
+        "speed": {
+          "name": "Prędkość",
+          "description": "Prędkość siewu."
+        },
+        "ultra_wave": {
+          "name": "Wykrywanie przeszkód",
+          "description": "Tryb unikania przeszkód"
+        },
+        "channel_mode": {
+          "name": "Tryb cięcia ścieżki",
+          "description": "Ścieżka cięcia (tylko zigzag, szachownica, adaptacyjny zigzag, lub obwódka)."
+        },
+        "channel_width": {
+          "name": "Szerokość ścieżki",
+          "description": "Szerokość toru kotwiczenia (w cm)."
+        },
+        "rain_tactics": {
+          "name": "Wykrywanie deszczu",
+          "description": "Wykrywanie deszczu."
+        },
+        "blade_height": {
+          "name": "Wysokość Ostrza",
+          "description": "Wysokość ostrza."
+        },
+        "toward": {
+          "name": "Kąt ścieżki startowej",
+          "description": "Kierunek początkowy dla koszenia."
+        },
+        "toward_included_angle": {
+          "name": "Kąt skrzyżowania",
+          "description": "Podczas wybierania siatki zmień drugi kąt (domyślnie 90 stopni)."
+        },
+        "toward_mode": {
+          "name": "Tryb cięcia kąta",
+          "description": "Kierunek kotwiczenia."
+        },
+        "mowing_laps": {
+          "name": "Lojanie Perimetru",
+          "description": "Liczba okrążeń wokół obwodu kości."
+        },
+        "obstacle_laps": {
+          "name": "Strefa No-go Mowing Laps",
+          "description": "Liczba okrążeń wokół stref bez zmian."
+        },
+        "start_progress": {
+          "name": "Rozpocznij postęp",
+          "description": "Początkowy procent postępu."
+        },
+        "areas": {
+          "name": "Wybór obszaru",
+          "description": "Wykaz obszarów do mow (reprezentowanych jako liczby całkowite)."
+        }
+      }
+    },
+    "start_stop_blades": {
+      "name": "Start or stop blades",
+      "description": "Start or stop the blades manually.",
+      "fields": {
+        "start_stop": {
+          "name": "Start or stop",
+          "description": "Whether blades are on or off."
+        },
+        "blade_height": {
+          "name": "Blade height",
+          "description": "Height of the blade."
+        }
+      }
+    },
+    "set_non_work_hours": {
+      "name": "Set non-work hours",
+      "description": "Set the hours when the mower is not working.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "Start time of the non-work hours."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "End time of the non-work hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_ready": {
+      "message": "Urządzenie obecnie nie jest gotowe."
+    },
+    "pause_failed": {
+      "message": "Wstrzymanie kosiarki nie powiodło się."
+    },
+    "resume_failed": {
+      "message": "Wznowienie kosiarki nie powiodło się."
+    },
+    "start_failed": {
+      "message": "Nie udało się uruchomić kosiarki."
+    },
+    "dock_failed": {
+      "message": "Nie udało się wysłać kosiarki do stacji ładującej."
+    },
+    "dock_cancel_failed": {
+      "message": "Nie udało się zatrzymać powracania kosiarki do doku."
+    },
+    "command_failed": {
+      "message": "Nie udało się wysłać polecenia do kosiarki."
+    }
+  }
+}

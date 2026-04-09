@@ -1,0 +1,580 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Zařízení je již nakonfigurováno",
+      "already_in_progress": "Konfigurační proces již probíhá",
+      "no_devices_found": "Zařízení se nepodařilo najít",
+      "no_devices_found_in_account": "Ve vašem účtu nejsou žádná zařízení",
+      "bluetooth_and_account_mismatch": "Zařízení Bluetooth nebylo ve vašem účtu nalezeno",
+      "no_longer_present": "Zařízení již není k dispozici",
+      "not_supported": "Zařízení není podporováno",
+      "reconfigure_successful": "Rekonfigurace úspěšná"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Nastavení {name}",
+        "data": {
+          "stay_connected_bluetooth": "Udržovat připojení Bluetooth"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "use_wifi": "Použít Wi-Fi",
+          "account_name": "Mammotion e-mail nebo číslo účtu",
+          "password": "Mammotion heslo k účtu"
+        }
+      },
+      "user": {
+        "data": {
+          "address": "Zařízení",
+          "stay_connected_bluetooth": "Udržovat připojení Bluetooth"
+        },
+        "description": "Vyberte si svou sekačku"
+      },
+      "wifi": {
+        "data": {
+          "use_wifi": "Použít Wi-Fi (odškrtněte a odešlete pro použití Bluetooth)",
+          "account_name": "Mammotion e-mail nebo číslo účtu",
+          "password": "Heslo k účtu Mammotion"
+        },
+        "title": "Připojit k Wi-Fi",
+        "description": "Zadejte svůj Mammotion e-mail nebo ID účtu a heslo"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "title": "Aktualizovat konfiguraci",
+          "stay_connected_bluetooth": "Udržovat připojení Bluetooth"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "error_1_message": {
+        "name": "Poslední chyba"
+      },
+      "error_1_time": {
+        "name": "Čas poslední chyby"
+      },
+      "error_1_code": {
+        "name": "Kód poslední chyby"
+      },
+      "battery_percent": {
+        "name": "Baterie"
+      },
+      "ble_rssi": {
+        "name": "BLE RSSI"
+      },
+      "camera_brightness": {
+        "name": "Jas kamery"
+      },
+      "wifi_rssi": {
+        "name": "WiFi RSSI"
+      },
+      "mnet_rssi": {
+        "name": "Mobilní signál RSSI"
+      },
+      "connect_type": {
+        "name": "Připojení"
+      },
+      "gps_stars": {
+        "name": "Satelity (Robot)"
+      },
+      "blade_height": {
+        "name": "Výška nože"
+      },
+      "area": {
+        "name": "Oblast"
+      },
+      "mowing_speed": {
+        "name": "Rychlost sečení"
+      },
+      "progress": {
+        "name": "Postup"
+      },
+      "total_time": {
+        "name": "Celkový čas"
+      },
+      "elapsed_time": {
+        "name": "Uplynulý čas"
+      },
+      "left_time": {
+        "name": "Zbývající čas"
+      },
+      "l1_satellites": {
+        "name": "Satelity L1 (společný výhled)"
+      },
+      "l2_satellites": {
+        "name": "Satelity L2 (společný výhled)"
+      },
+      "position_mode": {
+        "name": "Poloha RTK"
+      },
+      "position_type": {
+        "name": "Typ pozice zařízení",
+        "state": {
+          "AREA_BORDER_ON": "At perimeter",
+          "AREA_INSIDE": "Inside area",
+          "AREA_OUT": "Outside area",
+          "CHANNEL_AREA_OVERLAP": "Path area overlap",
+          "CHANNEL_ON": "On path",
+          "CHARGE_ON": "At charging station",
+          "DUMPING_AREA_INSIDE": "In dump area",
+          "DUMPING_OUTSIDE": "Outside dump area",
+          "ABNORMAL_POSITIONING": "Position error",
+          "NO_AREAS": "No areas defined",
+          "OBS_ON": "At obstacle",
+          "TURN_AREA_INSIDE": "In turn area",
+          "VIRTUAL_INSIDE": "In virtual area"
+        }
+      },
+      "activity_mode": {
+        "name": "Režim činnosti",
+        "state": {
+          "MODE_NOT_ACTIVE": "Not active",
+          "MODE_ONLINE": "Online",
+          "MODE_OFFLINE": "Offline",
+          "MODE_DISABLE": "Disabled",
+          "MODE_INITIALIZATION": "Initializing",
+          "MODE_READY": "Ready",
+          "MODE_WORKING": "Working",
+          "MODE_RETURNING": "Returning",
+          "MODE_CHARGING": "Charging",
+          "MODE_UPDATING": "Updating",
+          "MODE_LOCK": "Locked",
+          "MODE_PAUSE": "Paused",
+          "MODE_MANUAL_MOWING": "Manual mowing",
+          "MODE_UPDATE_SUCCESS": "Update successful",
+          "MODE_OTA_UPGRADE_FAIL": "Update failed",
+          "MODE_JOB_DRAW": "Drawing job",
+          "MODE_OBSTACLE_DRAW": "Drawing obstacles",
+          "MODE_CHANNEL_DRAW": "Drawing channel",
+          "MODE_ERASER_DRAW": "Drawing eraser",
+          "MODE_EDIT_BOUNDARY": "Editing boundary",
+          "MODE_LOCATION_ERROR": "Location error",
+          "MODE_BOUNDARY_JUMP": "Boundary crossed",
+          "MODE_CHARGING_PAUSE": "Charging paused"
+        }
+      },
+      "work_area": {
+        "name": "Pracovní oblast"
+      },
+      "maintenance_distance": {
+        "name": "Celková vzdálenost"
+      },
+      "maintenance_work_time": {
+        "name": "Doba trvání úkolu"
+      },
+      "maintenance_bat_cycles": {
+        "name": "Cykly baterie",
+        "unit_of_measurement": "cyklů"
+      },
+      "non_work_hours": {
+        "name": "Non-work hours"
+      },
+      "rtk_lora": {
+        "name": "Verze LoRa"
+      },
+      "rtk_latitude": {
+        "name": "Zeměpisná šířka"
+      },
+      "rtk_longitude": {
+        "name": "Zeměpisná délka"
+      },
+      "rtk_wifi_rssi": {
+        "name": "WiFi RSSI"
+      }
+    },
+    "button": {
+      "start_map_sync": {
+        "name": "Synchronizace mapy"
+      },
+      "start_schedule_sync": {
+        "name": "Synchronize schedules"
+      },
+      "join_webrtc": {
+        "name": "Spustit kameru"
+      },
+      "resync_rtk_dock": {
+        "name": "Synchronizovat RTK a dok"
+      },
+      "release_from_dock": {
+        "name": "Odpojit z doku"
+      },
+      "emergency_nudge_forward": {
+        "name": "Nouzové postrčení vpřed"
+      },
+      "emergency_nudge_left": {
+        "name": "Nouzové postrčení doleva"
+      },
+      "emergency_nudge_right": {
+        "name": "Nouzové postrčení doprava"
+      },
+      "emergency_nudge_back": {
+        "name": "Nouzové postrčení zpět"
+      },
+      "cancel_task": {
+        "name": "Zrušit aktuální úkol"
+      },
+      "clear_all_mapdata": {
+        "name": "Vyčištění map a názvů oblastí"
+      },
+      "relocate_charging_station": {
+        "name": "Přemístit nabíjecí stanici"
+      }
+    },
+    "switch": {
+      "area": {
+        "name": "Oblast {name}"
+      },
+      "blade_status": {
+        "name": "Zapnutí/Vypnutí nožů"
+      },
+      "is_mow": {
+        "name": "Zapnutí/Vypnutí sekání"
+      },
+      "is_dump": {
+        "name": "Zapnutí/Vypnutí vysypávání trávy"
+      },
+      "is_edge": {
+        "name": "Řezání okrajů"
+      },
+      "rain_tactics": {
+        "name": "Detekce deště (během sečení) Zap/Vyp"
+      },
+      "rain_detection": {
+        "name": "Detekce deště (sekačky) Zap/Vyp"
+      },
+      "side_led": {
+        "name": "Boční světla"
+      },
+      "perimeter_first_on_off": {
+        "name": "Nejprve obvod"
+      },
+      "schedule_updates": {
+        "name": "Zapnout/Vypnout aktualizace"
+      },
+      "manual_light": {
+        "name": "Ruční osvětlení zapnuto/vypnuto"
+      },
+      "night_light": {
+        "name": "Noční světlo zapnout/vypnout"
+      }
+    },
+    "select": {
+      "channel_mode": {
+        "name": "Režim řezu",
+        "state": {
+          "single_grid": "Jednoduchá mřížka",
+          "double_grid": "Šachovnicová mřížka",
+          "segment_grid": "Smíšená/segmentová mřížka",
+          "no_grid": "Žádná mřížka"
+        }
+      },
+      "mowing_laps": {
+        "name": "Počet sečení obvodu",
+        "state": {
+          "none": "Žádné",
+          "one": "Jednou",
+          "two": "Dvakrát",
+          "three": "Třikrát",
+          "four": "Čtyřikrát"
+        }
+      },
+      "obstacle_laps": {
+        "name": "Počet sečení obvodů no-go zón",
+        "state": {
+          "none": "Žádný",
+          "one": "Jednou",
+          "two": "Dvakrát",
+          "three": "Třikrát",
+          "four": "Čtyřikrát"
+        }
+      },
+      "border_mode": {
+        "name": "Pořadí sečení",
+        "state": {
+          "border_first": "Nejprve obvod",
+          "grid_first": "Mřížka jako první"
+        }
+      },
+      "bypass_mode": {
+        "name": "Režim vyhýbání se překážkám",
+        "state": {
+          "direct_touch": "Přímý dotek",
+          "slow_touch": "Pomalý dotek",
+          "less_touch": "Méně dotyků",
+          "no_touch": "Bez dotyku",
+          "sensitive": "Citlivý"
+        }
+      },
+      "cutting_angle_mode": {
+        "name": "Úhel sečení",
+        "state": {
+          "relative_angle": "Relativní úhel (optimální)",
+          "absolute_angle": "Absolutní úhel (sever)",
+          "random_angle": "Náhodný úhel"
+        }
+      },
+      "traversal_mode": {
+        "name": "Způsob otáčení",
+        "state": {
+          "direct": "Přímý",
+          "follow_perimeter": "Podél hranice"
+        }
+      },
+      "turning_mode": {
+        "name": "Režim otáčení",
+        "state": {
+          "multipoint": "Vícebodové otáčení",
+          "zero_turn": "Otáčení na místě"
+        }
+      },
+      "cutter_mode": {
+        "name": "Rychlost nožů",
+        "state": {
+          "normal": "Střední",
+          "slow": "Pomalý",
+          "fast": "Rychlá"
+        }
+      }
+    },
+    "number": {
+      "start_progress": {
+        "name": "Pokrok při zahájení"
+      },
+      "blade_height": {
+        "name": "Výška nožů"
+      },
+      "blade_height_inches": {
+        "name": "Výška nožů (palce)"
+      },
+      "working_speed": {
+        "name": "Pracovní rychlost"
+      },
+      "cutting_angle": {
+        "name": "Úhel sečení"
+      },
+      "path_spacing": {
+        "name": "Rozteč cest"
+      },
+      "dumping_interval": {
+        "name": "Frekvence vykládky"
+      },
+      "toward_included_angle": {
+        "name": "Úhel křížení"
+      }
+    },
+    "device_tracker": {
+      "name": "Sledování zařízení"
+    }
+  },
+  "selector": {
+    "border_mode": {
+      "options": {
+        "0": "Nejprve obvod",
+        "1": "Zig-zag/šachovnice jako první"
+      }
+    },
+    "ultra_wave": {
+      "options": {
+        "0": "Přímý dotek",
+        "1": "Pomalý dotek",
+        "2": "Méně dotyku",
+        "10": "Bez dotyku",
+        "11": "Citlivý"
+      }
+    },
+    "channel_mode": {
+      "options": {
+        "0": "Jednoduchá mřížka",
+        "1": "Šachovnicová mřížka",
+        "2": "Adaptivní jednoduchá mřížka",
+        "3": "Pouze obvod"
+      }
+    },
+    "rain_tactics": {
+      "options": {
+        "0": "Vypnuto",
+        "1": "Zapnuto"
+      }
+    },
+    "toward_mode": {
+      "options": {
+        "0": "Relativní úhel",
+        "1": "Absolutní úhel",
+        "2": "Náhodný úhel"
+      }
+    },
+    "mowing_laps": {
+      "options": {
+        "0": "Žádné",
+        "1": "Jedno kolo",
+        "2": "Dvě kola",
+        "3": "Tři kola",
+        "4": "Čtyři kola"
+      }
+    },
+    "obstacle_laps": {
+      "options": {
+        "0": "Žádné",
+        "1": "Jedno kolo",
+        "2": "Dvě kola",
+        "3": "Tři kola",
+        "4": "Čtyři kola"
+      }
+    }
+  },
+  "services": {
+    "cancel_job": {
+      "name": "Zrušit aktuální úkol",
+      "description": "Zastaví sekačka a vymaže aktuální úkol."
+    },
+    "start_mow": {
+      "name": "Začít sečení",
+      "description": "Zahájit sečení s vlastním nastavením.",
+      "fields": {
+        "modify": {
+          "name": "Modify existing job",
+          "description": "Whether to modify an existing job or start a new one."
+        },
+        "is_mow": {
+          "name": "Sečení",
+          "description": "Zda je sekání aktivní. (Yuka)."
+        },
+        "is_dump": {
+          "name": "Vysypávání",
+          "description": "Zda je vyhazování trávy aktivní. (Yuka)."
+        },
+        "is_edge": {
+          "name": "Sečení obvodu",
+          "description": "Zda je aktivní režim okrajů. (Yuka)."
+        },
+        "collect_grass_frequency": {
+          "name": "Frekvence sběru trávy",
+          "description": "Frekvence sběru trávy (v metrech čtverečních). (Yuka)."
+        },
+        "border_mode": {
+          "name": "Pořadí trasy sečení",
+          "description": "Pořadí trasy cesty (nejprve obvod nebo mřížka)."
+        },
+        "job_version": {
+          "name": "Verze úlohy",
+          "description": "Verze úlohy."
+        },
+        "job_id": {
+          "name": "ID úlohy",
+          "description": "ID úlohy."
+        },
+        "speed": {
+          "name": "Rychlost",
+          "description": "Rychlost sekání."
+        },
+        "ultra_wave": {
+          "name": "Detekce překážek",
+          "description": "Režim vyhýbání se překážkám."
+        },
+        "channel_mode": {
+          "name": "Režim dráhy cesty",
+          "description": "Dráha cesty (pouze zig-zag, šachovnice, adaptivní zig-zag, nebo obvod)."
+        },
+        "channel_width": {
+          "name": "Šířka dráhy",
+          "description": "Šířka dráhy sečení (v cm)."
+        },
+        "rain_tactics": {
+          "name": "Detekce deště",
+          "description": "Detekce deště."
+        },
+        "blade_height": {
+          "name": "Výška nožů",
+          "description": "Výška nožů."
+        },
+        "toward": {
+          "name": "Úhel cesty",
+          "description": "Počáteční směr sečení."
+        },
+        "toward_included_angle": {
+          "name": "Úhel křížení",
+          "description": "Při výběru mřížky změnit druhý úhel (výchozí hodnota je 90°)."
+        },
+        "toward_mode": {
+          "name": "Režim sečení",
+          "description": "Úhlový směr sečení."
+        },
+        "mowing_laps": {
+          "name": "Obvodové sečení",
+          "description": "Počet sečení obvodů."
+        },
+        "obstacle_laps": {
+          "name": "Sečení no-go zón",
+          "description": "Počet okruhů kolem no-go zón."
+        },
+        "start_progress": {
+          "name": "Pokrok při zahájení",
+          "description": "Procento při zahájení"
+        },
+        "areas": {
+          "name": "Výběr oblasti",
+          "description": "Seznam oblastí k sečení (reprezentovaný jako celá čísla)."
+        }
+      }
+    },
+    "start_stop_blades": {
+      "name": "Spustit nebo zastavit nože",
+      "description": "Manuální spuštění nebo zastavení břitů.",
+      "fields": {
+        "start_stop": {
+          "name": "Spustit nebo zastavit",
+          "description": "Zda jsou nože zapnuté nebo vypnuté."
+        },
+        "blade_height": {
+          "name": "Výška nožů",
+          "description": "Výška nožů."
+        }
+      }
+    },
+    "set_non_work_hours": {
+      "name": "Set non-work hours",
+      "description": "Set the hours when the mower is not working.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "Start time of the non-work hours."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "End time of the non-work hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_ready": {
+      "message": "Sekačka není připravena."
+    },
+    "pause_failed": {
+      "message": "Sekačku se nepodařilo zastavit."
+    },
+    "resume_failed": {
+      "message": "Nepodařilo se obnovit činnost sekačky."
+    },
+    "start_failed": {
+      "message": "Sekačku se nepodařilo spustit."
+    },
+    "dock_failed": {
+      "message": "Nepodařilo se odeslat sekačku do doku."
+    },
+    "dock_cancel_failed": {
+      "message": "Nepodařilo se zastavit sekačku při návratu do doku."
+    },
+    "command_failed": {
+      "message": "Nepodařilo se odeslat příkaz sekačce."
+    }
+  }
+}

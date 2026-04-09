@@ -1,0 +1,13 @@
+{
+    "body": {
+        "contact": [],
+        "key": {
+            "e": "AQAB",
+            "kty": "RSA",
+            "n": "lPW25CkciVtBt6gbwFUYPPms35baNA95XTtVLTqOHY1pXgFfJ-IDqKwxtN3F3VcWNvfjvHFTzK-XcefPZB59V1p5ZUgtFSfGZ_CjMvt9ptVvjC2r1PZNRytMreM2WQMhnEPSt6Wj5ScLTnfj1E9o_Qf_daQD9ytH9Rj42XE0-Wx3sao62-GN0Zf2qs_08t1buYvfuaWW5Ll0HdIwSLoMhd178oF6pEWC-Z8msmmPlCX9gQpg6sbtkzqubrLZuJS3a4whAwDAvnRrKZQh-PyviyvV7WxBlLhvmVv0a6b84FLvhZ6pdMJBLmcR9Ko66WOSWKiaSSAf-HvcatsztH3z5Q"
+        },
+        "status": "valid"
+    },
+    "terms_of_service": "https://letsencrypt.org/documents/LE-SA-v1.5-February-24-2025.pdf",
+    "uri": "https://acme-v02.api.letsencrypt.org/acme/acct/2740267741"
+}

@@ -1,0 +1,580 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Het apparaat is al ingesteld",
+      "already_in_progress": "Een configuratieproces is al gestart",
+      "no_devices_found": "Kon geen apparaten vinden",
+      "no_devices_found_in_account": "Er zijn geen apparaten aan uw account verbonden",
+      "bluetooth_and_account_mismatch": "Bluetooth-apparaat niet gevonden in uw account",
+      "no_longer_present": "Het apparaat is niet langer aanwezig",
+      "not_supported": "Apparaat wordt niet ondersteund",
+      "reconfigure_successful": "Opnieuw instellen gelukt"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Configureer {name}",
+        "data": {
+          "stay_connected_bluetooth": "Houd Bluetooth verbonden"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "use_wifi": "Gebruik Wi-fi",
+          "account_name": "Mammotion e-mailadres of accountnummer",
+          "password": "Mammotion-accountwachtwoord"
+        }
+      },
+      "user": {
+        "data": {
+          "address": "Apparaat",
+          "stay_connected_bluetooth": "Hou bluetooth verbonden"
+        },
+        "description": "Kies uw maaimachines"
+      },
+      "wifi": {
+        "data": {
+          "use_wifi": "Gebruik Wi-fi (haal het vinkje weg en klik \"ga verder\" om Bluetooth te gebruiken)",
+          "account_name": "Mammotion e-mailadres of accountnummer",
+          "password": "Mammotion account wachtwoord"
+        },
+        "title": "Verbind met Wi-Fi",
+        "description": "Voer je Mammotion account e-mail of id en wachtwoord in"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "title": "Configuratie bijwerken",
+          "stay_connected_bluetooth": "Houd Bluetooth verbonden"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "error_1_message": {
+        "name": "Laatste fout"
+      },
+      "error_1_time": {
+        "name": "Laatste fout tijd"
+      },
+      "error_1_code": {
+        "name": "Laatste foutcode"
+      },
+      "battery_percent": {
+        "name": "Batterij"
+      },
+      "ble_rssi": {
+        "name": "BLE RSSI"
+      },
+      "camera_brightness": {
+        "name": "Camerahelderheid"
+      },
+      "wifi_rssi": {
+        "name": "WiFi RSSI"
+      },
+      "mnet_rssi": {
+        "name": "Mobiel RSSI"
+      },
+      "connect_type": {
+        "name": "Verbindingsinstellingen"
+      },
+      "gps_stars": {
+        "name": "Satellieten (Robot)"
+      },
+      "blade_height": {
+        "name": "Maaihoogte"
+      },
+      "area": {
+        "name": "Zone"
+      },
+      "mowing_speed": {
+        "name": "Maai snelheid"
+      },
+      "progress": {
+        "name": "Voortgang"
+      },
+      "total_time": {
+        "name": "Totale tijd"
+      },
+      "elapsed_time": {
+        "name": "Verstreken tijd"
+      },
+      "left_time": {
+        "name": "Tijd nog te gaan"
+      },
+      "l1_satellites": {
+        "name": "L1 Satellieten (Samen kijkend)"
+      },
+      "l2_satellites": {
+        "name": "L2 Satellieten (Samen kijkend)"
+      },
+      "position_mode": {
+        "name": "RTK-positie"
+      },
+      "position_type": {
+        "name": "Apparaatpositietype",
+        "state": {
+          "AREA_BORDER_ON": "At perimeter",
+          "AREA_INSIDE": "Inside area",
+          "AREA_OUT": "Outside area",
+          "CHANNEL_AREA_OVERLAP": "Path area overlap",
+          "CHANNEL_ON": "On path",
+          "CHARGE_ON": "At charging station",
+          "DUMPING_AREA_INSIDE": "In dump area",
+          "DUMPING_OUTSIDE": "Outside dump area",
+          "ABNORMAL_POSITIONING": "Position error",
+          "NO_AREAS": "No areas defined",
+          "OBS_ON": "At obstacle",
+          "TURN_AREA_INSIDE": "In turn area",
+          "VIRTUAL_INSIDE": "In virtual area"
+        }
+      },
+      "activity_mode": {
+        "name": "Activiteitsmodus",
+        "state": {
+          "MODE_NOT_ACTIVE": "Not active",
+          "MODE_ONLINE": "Online",
+          "MODE_OFFLINE": "Offline",
+          "MODE_DISABLE": "Disabled",
+          "MODE_INITIALIZATION": "Initializing",
+          "MODE_READY": "Ready",
+          "MODE_WORKING": "Working",
+          "MODE_RETURNING": "Returning",
+          "MODE_CHARGING": "Charging",
+          "MODE_UPDATING": "Updating",
+          "MODE_LOCK": "Locked",
+          "MODE_PAUSE": "Paused",
+          "MODE_MANUAL_MOWING": "Manual mowing",
+          "MODE_UPDATE_SUCCESS": "Update successful",
+          "MODE_OTA_UPGRADE_FAIL": "Update failed",
+          "MODE_JOB_DRAW": "Drawing job",
+          "MODE_OBSTACLE_DRAW": "Drawing obstacles",
+          "MODE_CHANNEL_DRAW": "Drawing channel",
+          "MODE_ERASER_DRAW": "Drawing eraser",
+          "MODE_EDIT_BOUNDARY": "Editing boundary",
+          "MODE_LOCATION_ERROR": "Location error",
+          "MODE_BOUNDARY_JUMP": "Boundary crossed",
+          "MODE_CHARGING_PAUSE": "Charging paused"
+        }
+      },
+      "work_area": {
+        "name": "Werkgebied"
+      },
+      "maintenance_distance": {
+        "name": "Totale kilometerstand"
+      },
+      "maintenance_work_time": {
+        "name": "Taakduur"
+      },
+      "maintenance_bat_cycles": {
+        "name": "Batterijcycli",
+        "unit_of_measurement": "cycli"
+      },
+      "non_work_hours": {
+        "name": "Non-work hours"
+      },
+      "rtk_lora": {
+        "name": "LoRa versie"
+      },
+      "rtk_latitude": {
+        "name": "Latitude"
+      },
+      "rtk_longitude": {
+        "name": "Longitude"
+      },
+      "rtk_wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      }
+    },
+    "button": {
+      "start_map_sync": {
+        "name": "Synchroniseer kaarten"
+      },
+      "start_schedule_sync": {
+        "name": "Synchronize schedules"
+      },
+      "join_webrtc": {
+        "name": "Start camera op maaier"
+      },
+      "resync_rtk_dock": {
+        "name": "Synchroniseer RTK en laadstation"
+      },
+      "release_from_dock": {
+        "name": "Laadstation uitrijden"
+      },
+      "emergency_nudge_forward": {
+        "name": "Nood Duwtje vooruit"
+      },
+      "emergency_nudge_left": {
+        "name": "Nood Duwtje links"
+      },
+      "emergency_nudge_right": {
+        "name": "Nood Duwtje rechts"
+      },
+      "emergency_nudge_back": {
+        "name": "Nood Duwtje terug"
+      },
+      "cancel_task": {
+        "name": "Huidige taak annuleren"
+      },
+      "clear_all_mapdata": {
+        "name": "Kaart- en zone namen wissen"
+      },
+      "relocate_charging_station": {
+        "name": "Relocate charging station"
+      }
+    },
+    "switch": {
+      "area": {
+        "name": "Zones {name}"
+      },
+      "blade_status": {
+        "name": "Maai Messen aan/uit"
+      },
+      "is_mow": {
+        "name": "Maai-modus aan/uit"
+      },
+      "is_dump": {
+        "name": "Gras collectie modus aan/uit"
+      },
+      "is_edge": {
+        "name": "Rand maaien"
+      },
+      "rain_tactics": {
+        "name": ""
+      },
+      "rain_detection": {
+        "name": "Regen­detectie (maaier) aan/uit"
+      },
+      "side_led": {
+        "name": "Zijkant LED's aan/uit"
+      },
+      "perimeter_first_on_off": {
+        "name": "Rand Eerst"
+      },
+      "schedule_updates": {
+        "name": "Updates aan/uit zetten"
+      },
+      "manual_light": {
+        "name": "Manual light on/off"
+      },
+      "night_light": {
+        "name": "Nachtverlichting aan/uit"
+      }
+    },
+    "select": {
+      "channel_mode": {
+        "name": "Snijmodus",
+        "state": {
+          "single_grid": "Zigzag pad",
+          "double_grid": "Schaakbord pad",
+          "segment_grid": "Aangepast Zigzag pad",
+          "no_grid": "Alleen perimeter modus"
+        }
+      },
+      "mowing_laps": {
+        "name": "Hoeveelheid rondes om gazon rand",
+        "state": {
+          "none": "geen",
+          "one": "Één",
+          "two": "Twee",
+          "three": "Drie",
+          "four": "Vier"
+        }
+      },
+      "obstacle_laps": {
+        "name": "Hoeveelheid rondes om opstakel zones",
+        "state": {
+          "none": "geen",
+          "one": "Één",
+          "two": "Twee",
+          "three": "Drie",
+          "four": "Vier"
+        }
+      },
+      "border_mode": {
+        "name": "Volgorde Maaien",
+        "state": {
+          "border_first": "Rand eerst",
+          "grid_first": "ZigZag / Schaakbord eerst"
+        }
+      },
+      "bypass_mode": {
+        "name": "Obstakels vermijdingsmodus",
+        "state": {
+          "direct_touch": "Directe aanraking",
+          "slow_touch": "Langzame aanraking",
+          "less_touch": "Minder aanraking",
+          "no_touch": "Zonder aanraking",
+          "sensitive": "Gevoelig"
+        }
+      },
+      "cutting_angle_mode": {
+        "name": "Maai-hoek modus",
+        "state": {
+          "relative_angle": "Relatieve hoek",
+          "absolute_angle": "Absolute hoek",
+          "random_angle": "Willekeurige hoek"
+        }
+      },
+      "traversal_mode": {
+        "name": "Traverseermodus",
+        "state": {
+          "direct": "Direct",
+          "follow_perimeter": "Volg de omtrek"
+        }
+      },
+      "turning_mode": {
+        "name": "Draaimodus",
+        "state": {
+          "multipoint": "Meerpunts draai",
+          "zero_turn": "Nulpunts draai"
+        }
+      },
+      "cutter_mode": {
+        "name": "Maaisnelheid",
+        "state": {
+          "normal": "Gemiddeld",
+          "slow": "Langzaam",
+          "fast": "Snel"
+        }
+      }
+    },
+    "number": {
+      "start_progress": {
+        "name": "Start voortgang"
+      },
+      "blade_height": {
+        "name": "Mes hoogte"
+      },
+      "blade_height_inches": {
+        "name": "Maaihoogte (inches)"
+      },
+      "working_speed": {
+        "name": "Robot Snelheid"
+      },
+      "cutting_angle": {
+        "name": "Hoek van maaien"
+      },
+      "path_spacing": {
+        "name": "Afstand tussen paden"
+      },
+      "dumping_interval": {
+        "name": "Dumpfrequentie"
+      },
+      "toward_included_angle": {
+        "name": "Kruishoek"
+      }
+    },
+    "device_tracker": {
+      "name": "Apparaat volgen"
+    }
+  },
+  "selector": {
+    "border_mode": {
+      "options": {
+        "0": "Omtrek eerst",
+        "1": "ZigZag/schaakbord eerst"
+      }
+    },
+    "ultra_wave": {
+      "options": {
+        "0": "Directe aanraking",
+        "1": "Langzame aanraking",
+        "2": "Minder aanraking",
+        "10": "Zonder aanraking",
+        "11": "Gevoelig"
+      }
+    },
+    "channel_mode": {
+      "options": {
+        "0": "Zigzag pad",
+        "1": "Schaakbord pad",
+        "2": "Aangepast Zigzag pad",
+        "3": "Alleen perimeter modus"
+      }
+    },
+    "rain_tactics": {
+      "options": {
+        "0": "Uit",
+        "1": "Aan"
+      }
+    },
+    "toward_mode": {
+      "options": {
+        "0": "Relatieve hoek",
+        "1": "Absolute hoek",
+        "2": "Willekeurige hoek"
+      }
+    },
+    "mowing_laps": {
+      "options": {
+        "0": "Geen",
+        "1": "Eén ronde",
+        "2": "Twee ronden",
+        "3": "Drie ronden",
+        "4": "Vier ronden"
+      }
+    },
+    "obstacle_laps": {
+      "options": {
+        "0": "Geen",
+        "1": "Eén ronde",
+        "2": "Twee ronden",
+        "3": "Drie ronden",
+        "4": "Vier ronden"
+      }
+    }
+  },
+  "services": {
+    "cancel_job": {
+      "name": "Huidige taak annuleren",
+      "description": "Stopt beide de robot en huidige taak."
+    },
+    "start_mow": {
+      "name": "Start met maaien",
+      "description": "Begin met maaien met aangepaste instellingen.",
+      "fields": {
+        "modify": {
+          "name": "Modify existing job",
+          "description": "Whether to modify an existing job or start a new one."
+        },
+        "is_mow": {
+          "name": "Is aan het maaien",
+          "description": "Of maaien actief is. (Yuka)."
+        },
+        "is_dump": {
+          "name": "Bezig met dumpen",
+          "description": "Of gras dumpen actief is. (Yuka)."
+        },
+        "is_edge": {
+          "name": "Maait randen",
+          "description": "Of randmodus actief is. (Yuka)."
+        },
+        "collect_grass_frequency": {
+          "name": "Gras Collectie Frequentie",
+          "description": "Frequentie om gras te verzamelen (in vierkante meters). (Yuka)."
+        },
+        "border_mode": {
+          "name": "Maaivolgorde",
+          "description": "Maaivolgorde (rand eerst of gazon eerst)."
+        },
+        "job_version": {
+          "name": "Taak versie",
+          "description": "Taak versie."
+        },
+        "job_id": {
+          "name": "Taak ID",
+          "description": "Taak ID."
+        },
+        "speed": {
+          "name": "Snelheid",
+          "description": "Maaisnelheid."
+        },
+        "ultra_wave": {
+          "name": "Obstakeldetectie",
+          "description": "Obstakel Vermijding Modus."
+        },
+        "channel_mode": {
+          "name": "Pad-knip mode",
+          "description": "Snijpad (zigzag, schaakbord, adaptieve zigzag, of alleen de rand)."
+        },
+        "channel_width": {
+          "name": "Pad breedte",
+          "description": "Breedte van de paden (in cm)."
+        },
+        "rain_tactics": {
+          "name": "Regendetectie",
+          "description": "Regendetectie."
+        },
+        "blade_height": {
+          "name": "Meshoogte",
+          "description": "Hoogte van de messen."
+        },
+        "toward": {
+          "name": "Beginhoek",
+          "description": "Aanvankelijke richting voor maaien."
+        },
+        "toward_included_angle": {
+          "name": "Kruisende Hoek",
+          "description": "Bij het selecteren van het raster verander de tweede hoek (standaard is 90 graden)."
+        },
+        "toward_mode": {
+          "name": "Hoek modus knippen",
+          "description": "Grijpbare richting maaien."
+        },
+        "mowing_laps": {
+          "name": "Hoeveelheid de rand maaien",
+          "description": "Het aantal ronden rond de rand."
+        },
+        "obstacle_laps": {
+          "name": "Het aantal ronden rond verboden zones",
+          "description": "Het aantal ronden rond verboden zones."
+        },
+        "start_progress": {
+          "name": "Begin Voortgang",
+          "description": "Begin voortgangspercentage."
+        },
+        "areas": {
+          "name": "Gebiedselectie",
+          "description": "Lijst van te maaien gebieden (weergegeven als geheel getal)."
+        }
+      }
+    },
+    "start_stop_blades": {
+      "name": "Start or stop blades",
+      "description": "Start or stop the blades manually.",
+      "fields": {
+        "start_stop": {
+          "name": "Start of stop",
+          "description": "Whether blades are on or off."
+        },
+        "blade_height": {
+          "name": "Blade height",
+          "description": "Height of the blade."
+        }
+      }
+    },
+    "set_non_work_hours": {
+      "name": "Set non-work hours",
+      "description": "Set the hours when the mower is not working.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "Start time of the non-work hours."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "End time of the non-work hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_ready": {
+      "message": "Het apparaat is nog niet klaar."
+    },
+    "pause_failed": {
+      "message": "Kon de robot niet pauzeren."
+    },
+    "resume_failed": {
+      "message": "Kon de robot niet hervatten."
+    },
+    "start_failed": {
+      "message": "Kon de robot niet starten."
+    },
+    "dock_failed": {
+      "message": "Kon de robot niet naar het dok sturen."
+    },
+    "dock_cancel_failed": {
+      "message": "Het is niet gelukt om te stoppen met het terugbrengen van de robot naar het laadstation."
+    },
+    "command_failed": {
+      "message": "Verzenden van de opdracht naar de maaier is mislukt."
+    }
+  }
+}
