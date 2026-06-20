@@ -1,0 +1,17 @@
+---
+# Deployed to /addon_configs/a0d7b954_appdaemon/appdaemon.yaml
+# Fixed from the add-on default: timezone + coordinates were Amsterdam — all
+# hour-based price logic depends on the correct local time.
+appdaemon:
+  latitude: 57.7710      # Lerum, SE  (CONFIRM exact for your address)
+  longitude: 12.3010
+  elevation: 60
+  time_zone: Europe/Stockholm
+  plugins:
+    HASS:
+      type: hass
+http:
+  url: http://0.0.0.0:5050
+admin:
+api:
+hadashboard:

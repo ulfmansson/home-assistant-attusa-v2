@@ -1,0 +1,55 @@
+# Energy cost-tracking package for Rönnebrödsvägen 113.
+# Enable by adding to configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages
+# and placing this file at /homeassistant/packages/energy_cost.yaml
+#
+# Per-device delivered prices are published by the AppDaemon `price_publisher`
+# app as sensor.energyopt_import_price / sensor.energyopt_export_price — wire
+# those into Settings > Dashboards > Energy (see ha/energy_dashboard.md).
+
+# --- manual override / kill switches for the optimizer apps ------------------
+input_boolean:
+  energyopt_pool_pump_override:
+    name: "Energy opt: pool pump OVERRIDE (manual)"
+    icon: mdi:hand-back-right
+  energyopt_hot_water_override:
+    name: "Energy opt: hot water OVERRIDE (manual)"
+    icon: mdi:hand-back-right
+  energyopt_pool_heat_override:
+    name: "Energy opt: pool heat OVERRIDE (manual)"
+    icon: mdi:hand-back-right
+
+# --- daily/monthly energy counters for the dashboard & cost ------------------
+# Sources are GoodWe total_increasing kWh sensors (known-good; the goodwe_today_*
+# counters were stale at discovery and are intentionally not used here).
+utility_meter:
+  grid_import_daily:
+    source: sensor.goodwe_meter_total_energy_import
+    cycle: daily
+  grid_import_monthly:
+    source: sensor.goodwe_meter_total_energy_import
+    cycle: monthly
+  grid_export_daily:
+    source: sensor.goodwe_meter_total_energy_export
+    cycle: daily
+  grid_export_monthly:
+    source: sensor.goodwe_meter_total_energy_export
+    cycle: monthly
+  solar_production_daily:
+    source: sensor.goodwe_total_pv_generation
+    cycle: daily
+  solar_production_monthly:
+    source: sensor.goodwe_total_pv_generation
+    cycle: monthly
+
+# --- pool filter pump energy (HELTUN Quinto reports power; integrate to kWh) --
+# CONFIRM: if sensor.relay_switch_quinto_energy_consumption is already a kWh
+# total_increasing sensor, point a utility_meter at it instead and delete this.
+sensor:
+  - platform: integration
+    name: Pool pump energy
+    source: sensor.relay_switch_quinto_energy_consumption
+    unit_prefix: k
+    unit_time: h
+    method: left

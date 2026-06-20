@@ -1,0 +1,71 @@
+# AppDaemon app registry for the energy-cost optimizer.
+# Deploy to /addon_configs/a0d7b954_appdaemon/apps/ (this whole `apps/` dir).
+#
+# SAFETY: every actuating app is dry_run: true — it logs intended actions and
+# commands NOTHING until you flip it to false after reviewing the AppDaemon log.
+#
+# Lines marked CONFIRM need a real value before going live.
+
+# --- shared anchors ---------------------------------------------------------
+_tariff: &tariff
+  # E.ON Energidistribution / Tibber SE3 — defaults, CONFIRM against an invoice.
+  grid_transfer_ore: 26.45        # överföringsavgift, öre/kWh (excl VAT)
+  energy_tax_ore: 54.90           # energiskatt 2026, öre/kWh (excl VAT)
+  vat_rate: 0.25
+  spot_includes_vat: false        # Nordpool raw value is spot excl VAT
+  spot_includes_energy_tax: false
+  spot_includes_grid: false
+  export_tax_reduction: 0.60      # skattereduktion, SEK/kWh
+  export_grid_benefit: 0.05       # nätnytta, SEK/kWh (CONFIRM with E.ON)
+
+# --- delivered-price publisher (read-only, safe to run live) ----------------
+price_publisher:
+  module: energyopt.price_publisher
+  class: PricePublisher
+  price_sensor: sensor.nordpool_se3          # CONFIRM exact id after installing Nordpool (SE3)
+  import_price_entity: sensor.energyopt_import_price
+  export_price_entity: sensor.energyopt_export_price
+  tariff: *tariff
+
+# --- pool filter pump (HELTUN "Poolpump" Quinto) ----------------------------
+pool_pump:
+  module: energyopt.heat_pool
+  class: PoolPump
+  dry_run: true
+  required_hours: 8                # daily turnover hours (CONFIRM for your pool)
+  interlock_entity: switch.filter_pump
+  chlorinator_entity: switch.production
+  default_speed: low
+  solar_speed: high
+  speeds:                          # CONFIRM relay -> speed mapping for the Quinto
+    low: switch.relay_switch_quinto_2
+    high: switch.relay_switch_quinto_3
+  surplus_threshold_w: 1500
+  override_boolean: input_boolean.energyopt_pool_pump_override
+  price_entity: sensor.energyopt_import_price
+
+# --- Nibe hot-water boost ---------------------------------------------------
+hot_water:
+  module: energyopt.heat_pool
+  class: HotWaterBoost
+  dry_run: true
+  boost_select: select.ulf_mansson_hot_water_boost
+  boost_option: "on"               # CONFIRM the select's real option names
+  idle_option: "off"
+  boost_hours: 2
+  override_boolean: input_boolean.energyopt_hot_water_override
+  price_entity: sensor.energyopt_import_price
+
+# --- pool heating (gate by temp + price/solar) ------------------------------
+pool_heat:
+  module: energyopt.heat_pool
+  class: PoolHeat
+  dry_run: true
+  heat_switch: switch.ulf_mansson_pool_activated
+  temp_entity: sensor.ulf_mansson_pool_temperature
+  target_temp: 28.0                # CONFIRM desired pool temp
+  hysteresis: 1.0
+  cheap_hours: 10
+  surplus_threshold_w: 1500
+  override_boolean: input_boolean.energyopt_pool_heat_override
+  price_entity: sensor.energyopt_import_price
