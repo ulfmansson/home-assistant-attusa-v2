@@ -1,0 +1,23 @@
+[project]
+name = "energyopt"
+version = "0.1.0"
+description = "AppDaemon energy-cost optimizer for Home Assistant (Rönnebrödsvägen 113)"
+requires-python = ">=3.11"
+
+# Runtime (AppDaemon) deps are provided by the AppDaemon add-on.
+# These are only what the pure-Python library + tests need locally.
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pyyaml>=6.0",
+]
+
+[tool.pytest.ini_options]
+# Make `import energyopt...` work without installing the package.
+pythonpath = ["apps"]
+testpaths = ["apps/tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
