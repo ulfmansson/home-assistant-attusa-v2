@@ -20,6 +20,18 @@ input_boolean:
     name: "Energy opt: pool heat OVERRIDE (manual)"
     icon: mdi:hand-back-right
 
+# --- price caps -------------------------------------------------------------
+# Dedicated pool-heating price ceiling (separate from input_number.max_price_electricity).
+input_number:
+  energyopt_max_pool_price:
+    name: "Max pool heating price"
+    min: 0
+    max: 500
+    step: 1
+    initial: 100
+    unit_of_measurement: "öre/kWh"
+    icon: mdi:pool
+
 # --- daily/monthly energy counters for the dashboard & cost ------------------
 # Sources are GoodWe total_increasing kWh sensors (known-good; the goodwe_today_*
 # counters were stale at discovery and are intentionally not used here).

@@ -315,6 +315,20 @@ views:
           - sensor.energyopt_pool_energy
           - sensor.energyopt_pool_cost
 
+      - type: entities
+        title: Pool heating settings
+        entities:
+          - entity: input_number.energyopt_max_pool_price
+            name: Max pool price (öre/kWh)
+          - entity: number.ulf_mansson_start_temp
+            name: Nibe pool start temp (heat below)
+          - entity: number.ulf_mansson_stop_temperature
+            name: Nibe pool stop temp (off above)
+          - entity: sensor.energyopt_pool_heat_status
+            name: Pool heat status
+          - entity: input_boolean.energyopt_pool_heat_override
+            name: Pause pool-heat control
+
   # ============================================================ SOLAR INCOME
   - title: Solar income
     path: solar-income
