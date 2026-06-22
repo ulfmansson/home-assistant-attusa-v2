@@ -22,7 +22,7 @@ _tariff: &tariff
 price_publisher:
   module: energyopt.price_publisher
   class: PricePublisher
-  price_sensor: sensor.nordpool_se3          # CONFIRM exact id after installing Nordpool (SE3)
+  price_sensor: sensor.nordpool_se3_raw      # template sensor (energy_cost.yaml) w/ raw_today curve
   import_price_entity: sensor.energyopt_import_price
   export_price_entity: sensor.energyopt_export_price
   tariff: *tariff

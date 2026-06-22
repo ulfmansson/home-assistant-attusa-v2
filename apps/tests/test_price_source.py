@@ -44,6 +44,17 @@ def test_autodetect():
     assert parse_price_sensor({"max_price": 1.0}) == []  # Tibber summary-only sensor
 
 
+def test_parse_nordpool_accepts_core_price_key():
+    # HA-core nordpool.get_prices_for_date response shape uses "price", not "value"
+    attrs = {
+        "raw_today": [
+            {"start": "2026-06-20T00:00:00+02:00", "end": "2026-06-20T01:00:00+02:00", "price": 0.42},
+        ]
+    }
+    slots = parse_nordpool(attrs)
+    assert [s.price for s in slots] == [0.42]
+
+
 def test_handles_z_suffix():
     attrs = {"raw_today": [{"start": "2026-06-20T00:00:00Z", "value": 0.5}]}
     slots = parse_nordpool(attrs)

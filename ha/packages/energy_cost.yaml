@@ -43,13 +43,43 @@ utility_meter:
     source: sensor.goodwe_total_pv_generation
     cycle: monthly
 
-# --- pool filter pump energy (HELTUN Quinto reports power; integrate to kWh) --
-# CONFIRM: if sensor.relay_switch_quinto_energy_consumption is already a kWh
-# total_increasing sensor, point a utility_meter at it instead and delete this.
-sensor:
-  - platform: integration
-    name: Pool pump energy
-    source: sensor.relay_switch_quinto_energy_consumption
-    unit_prefix: k
-    unit_time: h
-    method: left
+# --- hourly price curve --------------------------------------------------------
+# The core Nord Pool integration exposes only current/next price (no hourly array),
+# so republish today's + tomorrow's curve as raw_today/raw_tomorrow attributes via
+# its get_prices_for_date service. The AppDaemon price_publisher reads this sensor.
+template:
+  - trigger:
+      - platform: homeassistant
+        event: start
+      - platform: time_pattern
+        minutes: "/30"
+      - platform: state
+        entity_id: sensor.nord_pool_se3_current_price
+    action:
+      - service: nordpool.get_prices_for_date
+        continue_on_error: true
+        data:
+          config_entry: "01KVJ4G33WMCH3S29YXRR48Y6M"
+          date: "{{ now().strftime('%Y-%m-%d') }}"
+        response_variable: today_resp
+      - service: nordpool.get_prices_for_date
+        continue_on_error: true
+        data:
+          config_entry: "01KVJ4G33WMCH3S29YXRR48Y6M"
+          date: "{{ (now() + timedelta(days=1)).strftime('%Y-%m-%d') }}"
+        response_variable: tomorrow_resp
+    sensor:
+      - name: Nordpool SE3 raw
+        unique_id: nordpool_se3_raw
+        icon: mdi:chart-line
+        state: >
+          {{ (today_resp.get('SE3', []) | count) if today_resp is defined else 0 }}
+        attributes:
+          raw_today: "{{ today_resp.get('SE3', []) if today_resp is defined else [] }}"
+          raw_tomorrow: "{{ tomorrow_resp.get('SE3', []) if tomorrow_resp is defined else [] }}"
+
+# --- pool filter pump energy ------------------------------------------------
+# TODO: confirm the true unit of sensor.relay_switch_quinto_energy_consumption.
+# If it is already kWh total_increasing -> add a utility_meter over it.
+# If it is power (kW/W) -> add a `platform: integration` sensor to derive kWh.
+# Left out for now so we don't ship a sensor with the wrong unit.

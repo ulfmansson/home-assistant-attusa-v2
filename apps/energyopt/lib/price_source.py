@@ -32,9 +32,11 @@ def parse_nordpool(attrs: dict) -> list[PriceSlot]:
     slots: list[PriceSlot] = []
     for key in ("raw_today", "raw_tomorrow"):
         for row in attrs.get(key) or []:
-            if row.get("value") is None:
-                continue  # Nordpool emits null for not-yet-published hours
-            slots.append(PriceSlot(start=_parse_dt(row["start"]), price=float(row["value"])))
+            # custom Nordpool uses "value"; HA-core get_prices_for_date uses "price"
+            value = row.get("value", row.get("price"))
+            if value is None:
+                continue  # null for not-yet-published hours
+            slots.append(PriceSlot(start=_parse_dt(row["start"]), price=float(value)))
     return sorted(slots, key=lambda s: s.start)
 
 
