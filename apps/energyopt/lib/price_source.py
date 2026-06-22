@@ -28,6 +28,16 @@ def _parse_dt(value: str) -> datetime:
     return datetime.fromisoformat(value)
 
 
+def _duration_h(row: dict, start: datetime) -> float:
+    end = row.get("end")
+    if end:
+        try:
+            return max((_parse_dt(end) - start).total_seconds() / 3600.0, 0.0) or 1.0
+        except (ValueError, TypeError):
+            pass
+    return 1.0
+
+
 def parse_nordpool(attrs: dict) -> list[PriceSlot]:
     slots: list[PriceSlot] = []
     for key in ("raw_today", "raw_tomorrow"):
@@ -36,7 +46,8 @@ def parse_nordpool(attrs: dict) -> list[PriceSlot]:
             value = row.get("value", row.get("price"))
             if value is None:
                 continue  # null for not-yet-published hours
-            slots.append(PriceSlot(start=_parse_dt(row["start"]), price=float(value)))
+            start = _parse_dt(row["start"])
+            slots.append(PriceSlot(start=start, price=float(value), duration_h=_duration_h(row, start)))
     return sorted(slots, key=lambda s: s.start)
 
 

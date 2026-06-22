@@ -20,12 +20,15 @@ from datetime import datetime
 from appdaemon.plugins.hass.hassapi import Hass  # provided by the AppDaemon add-on
 
 from energyopt.lib.cost_model import DeliveredCostModel
+from energyopt.lib.price_schedule import PriceSlot
 from energyopt.lib.price_source import parse_price_sensor, upcoming
 
 
 class PricePublisher(Hass):
     def initialize(self) -> None:
         self.price_sensor: str = self.args["price_sensor"]
+        # Nord Pool get_prices_for_date returns SEK/MWh -> scale to SEK/kWh.
+        self.price_scale: float = float(self.args.get("price_scale", 1.0))
         self.cost = DeliveredCostModel.from_dict(self.args.get("tariff"))
         self.import_entity = self.args.get("import_price_entity", "sensor.energyopt_import_price")
         self.export_entity = self.args.get("export_price_entity", "sensor.energyopt_export_price")
@@ -51,6 +54,10 @@ class PricePublisher(Hass):
             self.log(f"No hourly prices on {self.price_sensor}; is Nordpool set up?", level="WARNING")
             return
 
+        if self.price_scale != 1.0:
+            slots = [PriceSlot(start=s.start, price=s.price * self.price_scale, duration_h=s.duration_h)
+                     for s in slots]
+
         now = self.get_now()  # tz-aware datetime
         future = upcoming(slots, now) or slots
         current = future[0]
@@ -59,11 +66,13 @@ class PricePublisher(Hass):
         export_now = round(self.cost.export_price(current.price), 4)
 
         import_curve = [
-            {"start": s.start.isoformat(), "price": round(self.cost.import_price(s.price), 4)}
+            {"start": s.start.isoformat(), "price": round(self.cost.import_price(s.price), 4),
+             "duration_h": s.duration_h}
             for s in future
         ]
         export_curve = [
-            {"start": s.start.isoformat(), "price": round(self.cost.export_price(s.price), 4)}
+            {"start": s.start.isoformat(), "price": round(self.cost.export_price(s.price), 4),
+             "duration_h": s.duration_h}
             for s in future
         ]
 

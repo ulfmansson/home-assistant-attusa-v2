@@ -50,6 +50,30 @@ def cheapest_slots(
     return sorted(ranked, key=lambda s: s.start)
 
 
+def cheapest_for_duration(
+    slots: list[PriceSlot],
+    hours: float,
+    deadline: datetime | None = None,
+) -> list[PriceSlot]:
+    """Cheapest set of slots whose total duration covers ``hours`` (time order).
+
+    Duration-aware so it works with 15-min *or* 60-min price slots: it keeps
+    adding the next-cheapest slot until the accumulated ``duration_h`` reaches
+    ``hours``.
+    """
+    candidates = _before(slots, deadline)
+    if hours <= 0 or not candidates:
+        return []
+    chosen: list[PriceSlot] = []
+    total = 0.0
+    for s in sorted(candidates, key=lambda s: (s.price, s.start)):
+        if total >= hours:
+            break
+        chosen.append(s)
+        total += s.duration_h
+    return sorted(chosen, key=lambda s: s.start)
+
+
 def cheapest_contiguous(
     slots: list[PriceSlot],
     n: int,

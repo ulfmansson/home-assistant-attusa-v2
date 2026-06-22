@@ -23,8 +23,7 @@ from appdaemon.plugins.hass.hassapi import Hass
 from energyopt.lib.ha import HAAdapter
 from energyopt.lib.price_schedule import (
     PriceSlot,
-    cheapest_slots,
-    hours_needed,
+    cheapest_for_duration,
     is_active_now,
 )
 from energyopt.lib.solar import is_surplus, surplus_w
@@ -59,7 +58,8 @@ class EnergyOptApp(Hass):
         for r in rows:
             try:
                 start = datetime.fromisoformat(r["start"])
-                slots.append(PriceSlot(start=start, price=float(r["price"])))
+                slots.append(PriceSlot(start=start, price=float(r["price"]),
+                                       duration_h=float(r.get("duration_h", 1.0))))
             except (KeyError, ValueError, TypeError):
                 continue
         return slots
@@ -102,7 +102,7 @@ class PoolPump(EnergyOptApp):
             self.log("PoolPump: no price curve yet", level="WARNING")
             return
 
-        scheduled = cheapest_slots(curve, self.required_hours)
+        scheduled = cheapest_for_duration(curve, self.required_hours)
         run_now = is_active_now(scheduled, self.now())
         surplus = is_surplus(
             self.ha.get_float(self.pv_entity, 0.0) or 0.0,
@@ -144,7 +144,7 @@ class HotWaterBoost(EnergyOptApp):
         curve = self.price_curve()
         if not curve:
             return
-        scheduled = cheapest_slots(curve, self.boost_hours)
+        scheduled = cheapest_for_duration(curve, self.boost_hours)
         active = is_active_now(scheduled, self.now())
         option = self.boost_option if active else self.idle_option
         self.log(f"HotWaterBoost: {'BOOST' if active else 'idle'} -> {self.boost_select}={option}")
@@ -169,7 +169,7 @@ class PoolHeat(EnergyOptApp):
         temp = self.ha.get_float(self.temp_entity)
         if not curve or temp is None:
             return
-        cheap = is_active_now(cheapest_slots(curve, self.cheap_hours), self.now())
+        cheap = is_active_now(cheapest_for_duration(curve, self.cheap_hours), self.now())
         surplus = is_surplus(
             self.ha.get_float(self.pv_entity, 0.0) or 0.0,
             self.ha.get_float(self.house_entity, 0.0) or 0.0,
