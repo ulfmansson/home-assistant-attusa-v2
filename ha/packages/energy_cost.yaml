@@ -42,6 +42,22 @@ utility_meter:
   solar_production_monthly:
     source: sensor.goodwe_total_pv_generation
     cycle: monthly
+  # detailed consumption (kWh) — heat pump split by Nibe priority + pool
+  heating_energy_daily: { source: sensor.energyopt_heating_energy, cycle: daily }
+  heating_energy_monthly: { source: sensor.energyopt_heating_energy, cycle: monthly }
+  hot_water_energy_daily: { source: sensor.energyopt_hot_water_energy, cycle: daily }
+  hot_water_energy_monthly: { source: sensor.energyopt_hot_water_energy, cycle: monthly }
+  pool_energy_daily: { source: sensor.energyopt_pool_energy, cycle: daily }
+  pool_energy_monthly: { source: sensor.energyopt_pool_energy, cycle: monthly }
+  heat_pump_energy_daily: { source: sensor.energyopt_heat_pump_energy, cycle: daily }
+  heat_pump_energy_monthly: { source: sensor.energyopt_heat_pump_energy, cycle: monthly }
+  # cost (SEK) for heating & pool, and solar-sale earnings (SEK)
+  heating_cost_daily: { source: sensor.energyopt_heating_cost, cycle: daily }
+  heating_cost_monthly: { source: sensor.energyopt_heating_cost, cycle: monthly }
+  pool_cost_daily: { source: sensor.energyopt_pool_cost, cycle: daily }
+  pool_cost_monthly: { source: sensor.energyopt_pool_cost, cycle: monthly }
+  solar_earnings_daily: { source: sensor.energyopt_solar_earnings, cycle: daily }
+  solar_earnings_monthly: { source: sensor.energyopt_solar_earnings, cycle: monthly }
 
 # --- hourly price curve --------------------------------------------------------
 # The core Nord Pool integration exposes only current/next price (no hourly array),
@@ -78,8 +94,119 @@ template:
           raw_today: "{{ today_resp.get('SE3', []) if today_resp is defined else [] }}"
           raw_tomorrow: "{{ tomorrow_resp.get('SE3', []) if tomorrow_resp is defined else [] }}"
 
-# --- pool filter pump energy ------------------------------------------------
-# TODO: confirm the true unit of sensor.relay_switch_quinto_energy_consumption.
-# If it is already kWh total_increasing -> add a utility_meter over it.
-# If it is power (kW/W) -> add a `platform: integration` sensor to derive kWh.
-# Left out for now so we don't ship a sensor with the wrong unit.
+  # --- heat-pump electrical split by Nibe priority + cost/earning rates (W, SEK/h) ---
+  # Single-compressor Nibe: sensor.ulf_mansson_priority says which job the measured
+  # EME-10 power is doing right now, so gating gives an accurate heating/pool split.
+  - sensor:
+      - name: HP electrical power
+        unique_id: energyopt_hp_power_w
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        state: >
+          {{ ((states('sensor.ulf_mansson_average_power_eme_10') | float(0))
+              + (states('sensor.ulf_mansson_power_internal_add_heat') | float(0))) * 1000 }}
+      - name: HP heating power
+        unique_id: energyopt_hp_heating_power_w
+        unit_of_measurement: W
+        device_class: power
+        state: >
+          {{ states('sensor.energyopt_hp_power_w') | float(0)
+             if states('sensor.ulf_mansson_priority') | lower == 'heating' else 0 }}
+      - name: HP hot water power
+        unique_id: energyopt_hp_hotwater_power_w
+        unit_of_measurement: W
+        device_class: power
+        state: >
+          {{ states('sensor.energyopt_hp_power_w') | float(0)
+             if states('sensor.ulf_mansson_priority') | lower == 'hot water' else 0 }}
+      - name: Pool electrical power
+        unique_id: energyopt_pool_power_w
+        unit_of_measurement: W
+        device_class: power
+        state: >
+          {% set pump = states('sensor.relay_switch_quinto_energy_consumption') %}
+          {% set pump_w = (pump | float(0) * 1000) if pump not in ['unknown','unavailable','none'] else 0 %}
+          {% set hp_pool = states('sensor.energyopt_hp_power_w') | float(0)
+             if states('sensor.ulf_mansson_priority') | lower == 'pool' else 0 %}
+          {{ hp_pool + pump_w }}
+      - name: Grid export power
+        unique_id: energyopt_export_power_w
+        unit_of_measurement: W
+        device_class: power
+        state: >
+          {{ [states('sensor.goodwe_meter_active_power_total') | float(0), 0] | max }}
+      - name: Heating cost rate
+        unique_id: energyopt_heating_cost_rate
+        unit_of_measurement: SEK/h
+        state: >
+          {{ (states('sensor.energyopt_hp_heating_power_w') | float(0) / 1000)
+             * (states('sensor.energyopt_import_price') | float(0)) }}
+      - name: Pool cost rate
+        unique_id: energyopt_pool_cost_rate
+        unit_of_measurement: SEK/h
+        state: >
+          {{ (states('sensor.energyopt_pool_power_w') | float(0) / 1000)
+             * (states('sensor.energyopt_import_price') | float(0)) }}
+      - name: Solar earning rate
+        unique_id: energyopt_solar_earning_rate
+        unit_of_measurement: SEK/h
+        state: >
+          {{ (states('sensor.energyopt_export_power_w') | float(0) / 1000)
+             * (states('sensor.energyopt_export_price') | float(0)) }}
+      - name: Solar tax credit today
+        unique_id: energyopt_solar_tax_credit_today
+        unit_of_measurement: SEK
+        state: >
+          {{ (states('sensor.grid_export_daily') | float(0)) * 0.60 }}
+
+# --- energy (kWh) + cost/earnings (SEK) accumulation (Riemann integration) ----
+# Power sensors are W -> unit_prefix k + unit_time h => kWh. Cost-rate sensors are
+# SEK/h -> unit_time h => SEK. These accumulate forward (no back-history).
+sensor:
+  - platform: integration
+    name: Heating energy
+    unique_id: energyopt_heating_energy
+    source: sensor.energyopt_hp_heating_power_w
+    unit_prefix: k
+    unit_time: h
+    method: left
+  - platform: integration
+    name: Hot water energy
+    unique_id: energyopt_hot_water_energy
+    source: sensor.energyopt_hp_hotwater_power_w
+    unit_prefix: k
+    unit_time: h
+    method: left
+  - platform: integration
+    name: Pool energy
+    unique_id: energyopt_pool_energy
+    source: sensor.energyopt_pool_power_w
+    unit_prefix: k
+    unit_time: h
+    method: left
+  - platform: integration
+    name: Heat pump energy
+    unique_id: energyopt_heat_pump_energy
+    source: sensor.energyopt_hp_power_w
+    unit_prefix: k
+    unit_time: h
+    method: left
+  - platform: integration
+    name: Heating cost
+    unique_id: energyopt_heating_cost
+    source: sensor.energyopt_heating_cost_rate
+    unit_time: h
+    method: left
+  - platform: integration
+    name: Pool cost
+    unique_id: energyopt_pool_cost
+    source: sensor.energyopt_pool_cost_rate
+    unit_time: h
+    method: left
+  - platform: integration
+    name: Solar earnings
+    unique_id: energyopt_solar_earnings
+    source: sensor.energyopt_solar_earning_rate
+    unit_time: h
+    method: left

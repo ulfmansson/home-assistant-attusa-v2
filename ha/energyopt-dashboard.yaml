@@ -200,6 +200,122 @@ views:
           - entity: sensor.energyopt_import_price
             name: Delivered now
 
+  # ============================================================ HEAT & POOL
+  - title: Heat & Pool
+    path: heat-pool
+    cards:
+      - type: glance
+        title: Live electrical power (W)
+        entities:
+          - entity: sensor.energyopt_hp_power_w
+            name: Heat pump
+          - entity: sensor.energyopt_hp_heating_power_w
+            name: Heating
+          - entity: sensor.energyopt_hp_hotwater_power_w
+            name: Hot water
+          - entity: sensor.energyopt_pool_power_w
+            name: Pool
+      - type: history-graph
+        title: Heat-pump power & priority (24 h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.energyopt_hp_power_w
+            name: HP power
+          - entity: sensor.ulf_mansson_priority
+            name: Priority
+
+      - type: entities
+        title: Heating — energy & cost
+        entities:
+          - entity: sensor.heating_energy_daily
+            name: Heating energy today (kWh)
+          - entity: sensor.heating_energy_monthly
+            name: Heating energy this month (kWh)
+          - entity: sensor.heating_cost_daily
+            name: Heating cost today (SEK)
+          - entity: sensor.heating_cost_monthly
+            name: Heating cost this month (SEK)
+      - type: statistics-graph
+        title: Heating — kWh/day & SEK/day
+        period: day
+        days_to_show: 30
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - sensor.energyopt_heating_energy
+          - sensor.energyopt_heating_cost
+
+      - type: entities
+        title: Pool — energy & cost
+        entities:
+          - entity: sensor.pool_energy_daily
+            name: Pool energy today (kWh)
+          - entity: sensor.pool_energy_monthly
+            name: Pool energy this month (kWh)
+          - entity: sensor.pool_cost_daily
+            name: Pool cost today (SEK)
+          - entity: sensor.pool_cost_monthly
+            name: Pool cost this month (SEK)
+          - entity: sensor.ulf_mansson_pool_temperature
+            name: Pool temp
+      - type: statistics-graph
+        title: Pool — kWh/day & SEK/day
+        period: day
+        days_to_show: 30
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - sensor.energyopt_pool_energy
+          - sensor.energyopt_pool_cost
+
+  # ============================================================ SOLAR INCOME
+  - title: Solar income
+    path: solar-income
+    cards:
+      - type: glance
+        title: Solar sale — earnings
+        columns: 2
+        entities:
+          - entity: sensor.solar_earnings_daily
+            name: Earned today (SEK)
+          - entity: sensor.solar_earnings_monthly
+            name: Earned this month (SEK)
+          - entity: sensor.grid_export_daily
+            name: Exported today (kWh)
+          - entity: sensor.grid_export_monthly
+            name: Exported this month (kWh)
+      - type: entities
+        title: Earnings breakdown
+        entities:
+          - entity: sensor.solar_earnings_daily
+            name: Total earned today (incl. tax credit)
+          - entity: sensor.tibber_pulse_ronnebrodsvagen_113_accumulated_reward
+            name: Tibber cash reward today
+          - entity: sensor.energyopt_solar_tax_credit_today
+            name: Tax credit today (0.60/kWh)
+          - entity: sensor.energyopt_export_price
+            name: Export price now (SEK/kWh)
+      - type: statistics-graph
+        title: Solar earnings (SEK/day)
+        period: day
+        days_to_show: 30
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - sensor.energyopt_solar_earnings
+      - type: statistics-graph
+        title: Exported energy (kWh/day)
+        period: day
+        days_to_show: 30
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - sensor.goodwe_meter_total_energy_export
+
   # ============================================================ LOADS (control)
   - title: Loads
     path: loads
