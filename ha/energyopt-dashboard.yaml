@@ -15,6 +15,7 @@
 
 title: Energy cost
 views:
+  # ============================================================ OVERVIEW
   - title: Overview
     path: overview
     cards:
@@ -24,7 +25,6 @@ views:
           Apps run in **dry-run** until enabled per-app in `apps.yaml`.
           Use the override switches below to pause any lever instantly.
 
-      # --- price ---
       - type: glance
         title: Delivered price now (SEK/kWh)
         columns: 2
@@ -39,8 +39,8 @@ views:
         entities:
           - sensor.energyopt_import_price
           - sensor.energyopt_export_price
+          - sensor.nord_pool_se3_current_price
 
-      # --- solar / grid live ---
       - type: glance
         title: Solar & grid (live W)
         entities:
@@ -53,7 +53,6 @@ views:
           - entity: sensor.goodwe_battery_state_of_charge
             name: Batt %
 
-      # --- manual override kill switches ---
       - type: entities
         title: Manual overrides (pause a lever)
         entities:
@@ -66,6 +65,142 @@ views:
           - entity: input_boolean.away
             name: Away
 
+  # ============================================================ POWER (live, W)
+  - title: Power
+    path: power
+    cards:
+      - type: history-graph
+        title: House — production vs consumption (W)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.goodwe_pv_power
+            name: Solar PV
+          - entity: sensor.goodwe_house_consumption
+            name: House load
+          - entity: sensor.goodwe_meter_active_power_total
+            name: Grid (+imp/-exp)
+          - entity: sensor.goodwe_battery_power
+            name: Battery
+
+      - type: history-graph
+        title: Pool & heat pump (live)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.relay_switch_quinto_energy_consumption
+            name: Pool pump
+          - entity: sensor.ulf_mansson_production
+            name: Heat pump output
+          - entity: sensor.water_temp
+            name: Pool temp
+
+      - type: history-graph
+        title: Metered plugs / sockets (W)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.shellyplugsg3_e4b063dd1268_power
+            name: Shelly plug G3
+          - entity: sensor.shellyplug_s_c8c9a3b8e638_power
+            name: Shelly Plug S
+          - entity: sensor.shellyoutdoorsg3_e4b063db7b90_power
+            name: Shelly outdoor
+          - entity: sensor.socket_and_energy_meter_electric_consumption_w
+            name: Z-Wave socket
+
+  # ============================================================ ENERGY (kWh/day)
+  - title: Energy
+    path: energy
+    cards:
+      - type: statistics-graph
+        title: Daily energy — grid & solar (kWh)
+        period: day
+        days_to_show: 30
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - entity: sensor.goodwe_meter_total_energy_import
+            name: Grid import
+          - entity: sensor.goodwe_meter_total_energy_export
+            name: Grid export
+          - entity: sensor.goodwe_total_pv_generation
+            name: Solar
+
+      - type: statistics-graph
+        title: Daily energy — by device (kWh)
+        period: day
+        days_to_show: 30
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - entity: sensor.shellyplugsg3_e4b063dd1268_total_energy
+            name: Shelly plug G3
+          - entity: sensor.shellyplug_s_c8c9a3b8e638_energy
+            name: Shelly Plug S
+          - entity: sensor.shellyoutdoorsg3_e4b063db7b90_total_energy
+            name: Shelly outdoor
+          - entity: sensor.socket_and_energy_meter_electric_consumption_kwh
+            name: Z-Wave socket
+          - entity: sensor.strombrytare_summation_delivered
+            name: Zigbee switch
+
+      - type: entities
+        title: Today / month totals (kWh)
+        entities:
+          - sensor.grid_import_daily
+          - sensor.grid_export_daily
+          - sensor.solar_production_daily
+          - sensor.grid_import_monthly
+          - sensor.grid_export_monthly
+          - sensor.solar_production_monthly
+
+  # ============================================================ COST (SEK)
+  - title: Cost
+    path: cost
+    cards:
+      - type: statistics-graph
+        title: Daily electricity cost (SEK)
+        period: day
+        days_to_show: 30
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - entity: sensor.tibber_pulse_ronnebrodsvagen_113_accumulated_cost
+            name: Cost
+          - entity: sensor.tibber_pulse_ronnebrodsvagen_113_accumulated_reward
+            name: Export reward
+
+      - type: history-graph
+        title: Delivered price vs spot (SEK/kWh)
+        hours_to_show: 48
+        entities:
+          - sensor.energyopt_import_price
+          - sensor.energyopt_export_price
+          - sensor.nord_pool_se3_current_price
+
+      - type: statistics-graph
+        title: Monthly cost (SEK)
+        period: month
+        days_to_show: 365
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - entity: sensor.tibber_pulse_ronnebrodsvagen_113_accumulated_cost
+            name: Monthly cost
+
+      - type: glance
+        title: Reference
+        entities:
+          - entity: sensor.ronnebrodsvagen_113_monthly_cost
+            name: Tibber month cost
+          - entity: sensor.ronnebrodsvagen_113_electricity_price
+            name: Tibber price now
+          - entity: sensor.energyopt_import_price
+            name: Delivered now
+
+  # ============================================================ LOADS (control)
   - title: Loads
     path: loads
     cards:
@@ -103,27 +238,3 @@ views:
           - sensor.attusa_maximum_allowed_charge_current
           - sensor.ev6_state_of_charge
           - sensor.500e_state_of_charge
-
-  - title: Cost & energy
-    path: cost
-    cards:
-      - type: entities
-        title: Today (kWh)
-        entities:
-          - sensor.grid_import_daily
-          - sensor.grid_export_daily
-          - sensor.solar_production_daily
-          - sensor.pool_pump_energy
-      - type: entities
-        title: This month (kWh)
-        entities:
-          - sensor.grid_import_monthly
-          - sensor.grid_export_monthly
-          - sensor.solar_production_monthly
-      - type: glance
-        title: Tibber reference cost
-        entities:
-          - entity: sensor.tibber_pulse_ronnebrodsvagen_113_accumulated_cost
-            name: Tibber day cost
-          - entity: sensor.ronnebrodsvagen_113_electricity_price
-            name: Tibber price
