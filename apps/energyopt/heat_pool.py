@@ -185,14 +185,25 @@ class HotWaterBoost(EnergyOptApp):
 
 
 class PoolHeat(EnergyOptApp):
-    """Enable pool heating only when below target temp AND the hour is cheap/solar."""
+    """Heat the pool only when below the Nibe start temp AND price is under the cap.
+
+    Temperature band comes from the heat pump itself: start (min) / stop (max)
+    setpoints. Heating is allowed when the **current delivered import price** is at
+    or below the configured cap (``input_number.max_price_electricity``, öre/kWh) —
+    or whenever there is solar surplus (free energy), regardless of price.
+    """
 
     def initialize(self) -> None:
         self.heat_switch: str = self.args["heat_switch"]  # switch.ulf_mansson_pool_activated
         self.temp_entity: str = self.args["temp_entity"]  # sensor.ulf_mansson_pool_temperature
-        self.target_temp: float = float(self.args.get("target_temp", 28.0))
-        self.hysteresis: float = float(self.args.get("hysteresis", 1.0))
-        self.cheap_hours: int = int(self.args.get("cheap_hours", 10))
+        # Nibe pool setpoints: heat below `min`, stop above `max`
+        self.min_temp_entity: str = self.args.get("min_temp_entity", "number.ulf_mansson_start_temp")
+        self.max_temp_entity: str = self.args.get("max_temp_entity", "number.ulf_mansson_stop_temperature")
+        self.min_temp_fallback: float = float(self.args.get("min_temp", 28.0))
+        self.max_temp_fallback: float = float(self.args.get("max_temp", 30.0))
+        # price cap: an input_number in öre/kWh -> SEK/kWh via max_price_scale
+        self.max_price_entity: str = self.args.get("max_price_entity", "input_number.max_price_electricity")
+        self.max_price_scale: float = float(self.args.get("max_price_scale", 0.01))
         self.status_key = "pool_heat"
         super().initialize()
 
@@ -200,31 +211,41 @@ class PoolHeat(EnergyOptApp):
         if self.disabled():
             self.publish_status("override", False)
             return
-        curve = self.price_curve()
         temp = self.ha.get_float(self.temp_entity)
-        if not curve or temp is None:
+        if temp is None:
             self.publish_status("no_price", False)
             return
-        cheap = is_active_now(cheapest_for_duration(curve, self.cheap_hours), self.now())
+
+        min_temp = self.ha.get_float(self.min_temp_entity, self.min_temp_fallback) or self.min_temp_fallback
+        max_temp = self.ha.get_float(self.max_temp_entity, self.max_temp_fallback) or self.max_temp_fallback
+        price = self.ha.get_float(self.price_entity)  # current delivered import SEK/kWh
+        cap_raw = self.ha.get_float(self.max_price_entity)
+        cap = cap_raw * self.max_price_scale if cap_raw is not None else None
         surplus = is_surplus(
             self.ha.get_float(self.pv_entity, 0.0) or 0.0,
             self.ha.get_float(self.house_entity, 0.0) or 0.0,
             self.surplus_threshold_w,
         )
-        below_target = temp < (self.target_temp - self.hysteresis)
-        above_target = temp >= self.target_temp
-        if above_target:
+        price_ok = surplus or (price is not None and cap is not None and price <= cap)
+
+        if temp >= max_temp:
             want, status, blocked = False, "satisfied", False
-        elif below_target and (cheap or surplus):
-            want, status, blocked = True, "running", False
-        elif below_target:
-            want, status, blocked = False, "blocked_price", True
-        else:
-            want = self.ha.is_on(self.heat_switch)  # hold in the dead-band
-            status, blocked = ("running" if want else "holding"), False
-        self.publish_status(status, blocked, temp=temp, cheap=cheap, surplus=surplus)
+        elif temp <= min_temp:
+            want, status, blocked = (True, "running", False) if price_ok else (False, "blocked_price", True)
+        else:  # dead-band between start and stop — hold, but yield if price too high
+            holding = self.ha.is_on(self.heat_switch)
+            if holding and not price_ok:
+                want, status, blocked = False, "blocked_price", True
+            else:
+                want = holding
+                status, blocked = ("running" if want else "holding"), False
+
+        self.publish_status(
+            status, blocked, temp=temp, min_temp=min_temp, max_temp=max_temp,
+            price=price, cap=cap, surplus=surplus,
+        )
         self.log(
-            f"PoolHeat: temp={temp} target={self.target_temp} cheap={cheap} "
+            f"PoolHeat: temp={temp} [{min_temp},{max_temp}] price={price} cap={cap} "
             f"surplus={surplus} -> {'ON' if want else 'OFF'} ({status})"
         )
         (self.ha.turn_on if want else self.ha.turn_off)(self.heat_switch)

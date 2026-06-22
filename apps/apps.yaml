@@ -64,9 +64,10 @@ pool_heat:
   dry_run: true
   heat_switch: switch.ulf_mansson_pool_activated
   temp_entity: sensor.ulf_mansson_pool_temperature
-  target_temp: 28.0                # CONFIRM desired pool temp
-  hysteresis: 1.0
-  cheap_hours: 10
+  min_temp_entity: number.ulf_mansson_start_temp      # Nibe pool start temp (heat below)
+  max_temp_entity: number.ulf_mansson_stop_temperature # Nibe pool stop temp (off above)
+  max_price_entity: input_number.max_price_electricity # öre/kWh cap (shared w/ heating)
+  max_price_scale: 0.01                                # öre/kWh -> SEK/kWh
   surplus_threshold_w: 1500
   override_boolean: input_boolean.energyopt_pool_heat_override
   price_entity: sensor.energyopt_import_price
