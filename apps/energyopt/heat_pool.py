@@ -75,6 +75,27 @@ class EnergyOptApp(Hass):
         except Exception:
             return datetime.now().astimezone()
 
+    def publish_status(self, status: str, blocked_price: bool, **attrs: object) -> None:
+        """Expose a status entity so 'blocked due to price' is graphable in HA.
+
+        status ∈ {running, blocked_price, satisfied, holding, override, no_price}.
+        Always writes the sensor (even in dry_run) — it reports intent, not action.
+        """
+        key = getattr(self, "status_key", None)
+        if not key:
+            return
+        self.set_state(
+            f"sensor.energyopt_{key}_status",
+            state=status,
+            attributes={
+                "friendly_name": f"Energy opt: {key} status",
+                "blocked_price": blocked_price,
+                "dry_run": self.dry_run,
+                "icon": "mdi:cash-lock" if blocked_price else "mdi:cash-check",
+                **attrs,
+            },
+        )
+
     # subclasses implement
     def recompute(self) -> None:  # pragma: no cover - app glue
         raise NotImplementedError
@@ -91,14 +112,16 @@ class PoolPump(EnergyOptApp):
         self.default_speed: str = self.args.get("default_speed", "low")
         self.interlock: str | None = self.args.get("interlock_entity")  # switch.filter_pump
         self.chlorinator: str | None = self.args.get("chlorinator_entity")  # switch.production
+        self.status_key = "pool_pump"
         super().initialize()
 
     def recompute(self) -> None:
         if self.disabled():
-            self.log("PoolPump disabled by override")
+            self.publish_status("override", False)
             return
         curve = self.price_curve()
         if not curve:
+            self.publish_status("no_price", False)
             self.log("PoolPump: no price curve yet", level="WARNING")
             return
 
@@ -111,6 +134,12 @@ class PoolPump(EnergyOptApp):
         )
         speed = self.solar_speed if (run_now and surplus) else self.default_speed
 
+        self.publish_status(
+            "running" if run_now else "blocked_price",
+            blocked_price=not run_now,
+            speed=speed if run_now else None,
+            scheduled_hours=[s.start.hour for s in scheduled],
+        )
         self.log(
             f"PoolPump: run_now={run_now} surplus={surplus} -> "
             f"{'ON@' + speed if run_now else 'OFF'} "
@@ -136,17 +165,21 @@ class HotWaterBoost(EnergyOptApp):
         self.boost_option: str = self.args.get("boost_option", "on")
         self.idle_option: str = self.args.get("idle_option", "off")
         self.boost_hours: int = int(self.args.get("boost_hours", 1))
+        self.status_key = "hot_water"
         super().initialize()
 
     def recompute(self) -> None:
         if self.disabled():
+            self.publish_status("override", False)
             return
         curve = self.price_curve()
         if not curve:
+            self.publish_status("no_price", False)
             return
         scheduled = cheapest_for_duration(curve, self.boost_hours)
         active = is_active_now(scheduled, self.now())
         option = self.boost_option if active else self.idle_option
+        self.publish_status("running" if active else "blocked_price", blocked_price=not active)
         self.log(f"HotWaterBoost: {'BOOST' if active else 'idle'} -> {self.boost_select}={option}")
         self.ha.select_option(self.boost_select, option)
 
@@ -160,14 +193,17 @@ class PoolHeat(EnergyOptApp):
         self.target_temp: float = float(self.args.get("target_temp", 28.0))
         self.hysteresis: float = float(self.args.get("hysteresis", 1.0))
         self.cheap_hours: int = int(self.args.get("cheap_hours", 10))
+        self.status_key = "pool_heat"
         super().initialize()
 
     def recompute(self) -> None:
         if self.disabled():
+            self.publish_status("override", False)
             return
         curve = self.price_curve()
         temp = self.ha.get_float(self.temp_entity)
         if not curve or temp is None:
+            self.publish_status("no_price", False)
             return
         cheap = is_active_now(cheapest_for_duration(curve, self.cheap_hours), self.now())
         surplus = is_surplus(
@@ -178,13 +214,17 @@ class PoolHeat(EnergyOptApp):
         below_target = temp < (self.target_temp - self.hysteresis)
         above_target = temp >= self.target_temp
         if above_target:
-            want = False
+            want, status, blocked = False, "satisfied", False
         elif below_target and (cheap or surplus):
-            want = True
+            want, status, blocked = True, "running", False
+        elif below_target:
+            want, status, blocked = False, "blocked_price", True
         else:
-            want = self.ha.is_on(self.heat_switch)  # hold state in the dead-band
+            want = self.ha.is_on(self.heat_switch)  # hold in the dead-band
+            status, blocked = ("running" if want else "holding"), False
+        self.publish_status(status, blocked, temp=temp, cheap=cheap, surplus=surplus)
         self.log(
             f"PoolHeat: temp={temp} target={self.target_temp} cheap={cheap} "
-            f"surplus={surplus} -> {'ON' if want else 'OFF'}"
+            f"surplus={surplus} -> {'ON' if want else 'OFF'} ({status})"
         )
         (self.ha.turn_on if want else self.ha.turn_off)(self.heat_switch)

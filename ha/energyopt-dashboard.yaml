@@ -200,6 +200,51 @@ views:
           - entity: sensor.energyopt_import_price
             name: Delivered now
 
+  # ============================================================ PRICE BLOCKING
+  - title: Price blocking
+    path: blocking
+    cards:
+      - type: markdown
+        content: >
+          ## 🔒 When loads are blocked by price
+          Each lever reports a status — **`blocked_price`** means the optimizer is
+          holding it off because this hour isn't cheap enough (`running` = allowed
+          now, `satisfied` = off because the target is met, `override` = you paused
+          it). Compare the bands against the price graph below. *(Populates once
+          AppDaemon is running.)*
+      - type: history-graph
+        title: Lever status vs price (24 h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.energyopt_pool_pump_status
+            name: Pool pump
+          - entity: sensor.energyopt_pool_heat_status
+            name: Pool heat
+          - entity: sensor.energyopt_hot_water_status
+            name: Hot water
+          - entity: sensor.energyopt_import_price
+            name: Import price
+      - type: glance
+        title: Blocked right now?
+        show_state: true
+        entities:
+          - entity: sensor.energyopt_pool_pump_status
+            name: Pool pump
+          - entity: sensor.energyopt_pool_heat_status
+            name: Pool heat
+          - entity: sensor.energyopt_hot_water_status
+            name: Hot water
+      - type: history-graph
+        title: EV charging (Tibber price-control) vs price (48 h)
+        hours_to_show: 48
+        entities:
+          - entity: binary_sensor.attusa_charging
+            name: EV charging
+          - entity: binary_sensor.attusa_plug
+            name: EV plugged in
+          - entity: sensor.energyopt_import_price
+            name: Import price
+
   # ============================================================ HEAT & POOL
   - title: Heat & Pool
     path: heat-pool
