@@ -19,6 +19,9 @@ input_boolean:
   energyopt_pool_heat_override:
     name: "Energy opt: pool heat OVERRIDE (manual)"
     icon: mdi:hand-back-right
+  energyopt_away_heat_override:
+    name: "Energy opt: away heat OVERRIDE (manual)"
+    icon: mdi:hand-back-right
 
 # --- price caps -------------------------------------------------------------
 # Dedicated pool-heating price ceiling (separate from input_number.max_price_electricity).

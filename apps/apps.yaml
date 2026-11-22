@@ -45,6 +45,40 @@ pool_pump:
   override_boolean: input_boolean.energyopt_pool_pump_override
   price_entity: sensor.energyopt_import_price
 
+# --- away ("borta") cost-optimised space heating ----------------------------
+# While input_boolean.away ("Borta") is on, hold a loose comfort band and buy heat
+# in the cheapest/solar hours. Drives Nibe room setpoints + Uponor zones + Shelly
+# TRV radiators to one band setpoint; restores pre-away setpoints on return.
+away_heat:
+  module: energyopt.away_heat
+  class: AwayHeat
+  dry_run: true
+  away_boolean: input_boolean.away          # "Borta" toggle
+  floor_setpoint: 13                         # never below this °C
+  ceiling_setpoint: 17                       # bank cheap/solar heat up to this °C
+  warm_hours: 6                              # how many of the day's cheapest hours to heat
+  max_price_entity: input_number.max_price_electricity  # "Högsta elpris för uppvärmning"
+  max_price_scale: 0.01                      # öre/kWh -> SEK/kWh; never heat >floor above this
+  cap_price_entity: sensor.nord_pool_se3_current_price  # cap is vs raw SPOT (no tax/grid/VAT)
+  surplus_threshold_w: 1500
+  override_boolean: input_boolean.energyopt_away_heat_override
+  price_entity: sensor.energyopt_import_price
+  # Nibe room-sensor setpoints (room-sensor control is ON for both climate systems):
+  nibe_setpoints:
+    - number.ulf_mansson_set_point_value_heating      # climate system 2
+    - number.ulf_mansson_set_point_value_heating_2    # climate system 1
+  # Uponor Smatrix zones + Shelly BLU TRV radiators (CONFIRM the live set — the
+  # install also has stale/duplicate climate.* entities: climate.badrum,
+  # climate.maskinrum (unavailable), climate.element_*, climate.living_connect_z_*).
+  climate_targets:
+    - climate.badrum_2        # Uponor Badrum
+    - climate.maskinrum_2     # Uponor Maskinrum
+    - climate.salen_2         # Uponor Salen
+    - climate.sovrum          # Uponor Sovrum
+    - climate.shellyblutrv_286847f01d14   # Shelly TRV — Element Olivia
+    - climate.shellyblutrv_f844772d7081   # Shelly TRV — Element kök
+    - climate.shellyblutrv_f8447732496c   # Shelly TRV — Element golvvärme
+
 # --- Nibe hot-water boost ---------------------------------------------------
 hot_water:
   module: energyopt.heat_pool

@@ -63,3 +63,9 @@ class HAAdapter:
 
     def set_number(self, entity_id: str, value: float) -> None:
         self.call_service("number/set_value", entity_id=entity_id, value=value)
+
+    def set_temperature(self, entity_id: str, value: float) -> None:
+        self.call_service("climate/set_temperature", entity_id=entity_id, temperature=value)
+
+    def set_hvac_mode(self, entity_id: str, mode: str) -> None:
+        self.call_service("climate/set_hvac_mode", entity_id=entity_id, hvac_mode=mode)

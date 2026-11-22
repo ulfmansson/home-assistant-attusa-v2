@@ -48,3 +48,22 @@ def test_is_on():
     ha = HAAdapter(app)
     assert ha.is_on("switch.x")
     assert not ha.is_on("switch.y")
+
+
+def test_climate_setters_call_right_services():
+    app = FakeApp()
+    ha = HAAdapter(app, dry_run=False)
+    ha.set_temperature("climate.sovrum", 13)
+    ha.set_hvac_mode("climate.sovrum", "heat")
+    assert app.calls[0] == ("climate/set_temperature", {
+        "entity_id": "climate.sovrum", "temperature": 13})
+    assert app.calls[1] == ("climate/set_hvac_mode", {
+        "entity_id": "climate.sovrum", "hvac_mode": "heat"})
+
+
+def test_climate_setters_respect_dry_run():
+    app = FakeApp()
+    ha = HAAdapter(app, dry_run=True)
+    ha.set_temperature("climate.sovrum", 17)
+    assert app.calls == []
+    assert any("dry_run" in m for m in app.logs)

@@ -1,0 +1,93 @@
+# Low-temperature (frost) alarm — Pushover
+# Rönnebrödsvägen 113. Sends a Pushover push whenever ANY temperature sensor in
+# Home Assistant drops below 4 °C.
+#
+# Enable by adding to configuration.yaml (same mechanism as energy_cost.yaml):
+#   homeassistant:
+#     packages: !include_dir_named packages
+# and placing this file at /homeassistant/packages/temp_alarm.yaml
+#
+# Design note — why a "set" template sensor instead of a raw numeric_state
+# trigger: in a Lerum winter the outdoor / EV / fridge temperature sensors sit
+# below 4 °C for weeks, so a plain trigger would re-fire on every fractional
+# reading. Instead, sensor.temperatures_below_4c holds the SET of entity_ids
+# currently below the threshold (its state changes only when membership
+# changes, not when a value drifts), and the automation notifies only when a
+# *newly* cold sensor appears.
+#
+# Covers every entity with device_class: temperature and a numeric state
+# (chosen explicitly — this includes outdoor, pool, EV battery and appliance
+# sensors, not just indoor rooms).
+
+template:
+  - sensor:
+      - name: "Temperatures below 4C"
+        unique_id: temperatures_below_4c
+        icon: mdi:thermometer-alert
+        # State = comma-joined entity_ids currently below the threshold, sorted
+        # so the string is stable for a given membership set. "none" when all warm.
+        state: >
+          {% set threshold = 4.0 %}
+          {% set ns = namespace(cold=[]) %}
+          {% for s in states.sensor
+                 if s.attributes.device_class == 'temperature'
+                 and s.state not in ['unknown', 'unavailable', 'none', '']
+                 and s.state | float(999) < threshold %}
+            {% set ns.cold = ns.cold + [s.entity_id] %}
+          {% endfor %}
+          {{ ns.cold | sort | join(',') if ns.cold else 'none' }}
+        attributes:
+          # Human-readable detail for the notification body.
+          detail: >
+            {% set threshold = 4.0 %}
+            {% set ns = namespace(lines=[]) %}
+            {% for s in states.sensor
+                   if s.attributes.device_class == 'temperature'
+                   and s.state not in ['unknown', 'unavailable', 'none', '']
+                   and s.state | float(999) < threshold %}
+              {% set ns.lines = ns.lines + [s.name ~ ': ' ~ s.state ~ ' °C'] %}
+            {% endfor %}
+            {{ ns.lines | sort | join('\n') }}
+          count: >
+            {% set threshold = 4.0 %}
+            {{ states.sensor
+               | selectattr('attributes.device_class', 'defined')
+               | selectattr('attributes.device_class', 'eq', 'temperature')
+               | rejectattr('state', 'in', ['unknown', 'unavailable', 'none', ''])
+               | map(attribute='state') | map('float', 999)
+               | select('lt', threshold) | list | length }}
+
+automation:
+  - alias: "Alarm: temperature below 4 °C (Pushover)"
+    id: temp_below_4c_pushover
+    mode: single
+    trigger:
+      - platform: state
+        entity_id: sensor.temperatures_below_4c
+        # Must hold the new membership set for 2 min — swallows transient sensor
+        # glitches / single bad readings before paging.
+        for: "00:02:00"
+    condition:
+      # Only notify when at least one sensor is newly cold (in the new set but
+      # not in the previous one). Prevents re-paging when a sensor merely
+      # recovers while others remain below threshold.
+      - condition: template
+        value_template: >
+          {% set old = (trigger.from_state.state if trigger.from_state else 'none')
+                       | replace('none', '') %}
+          {% set old_list = old.split(',') | reject('eq', '') | list %}
+          {% set new = (trigger.to_state.state if trigger.to_state else 'none')
+                       | replace('none', '') %}
+          {% set new_list = new.split(',') | reject('eq', '') | list %}
+          {{ new_list | reject('in', old_list) | list | length > 0 }}
+    action:
+      - service: notify.pushover
+        data:
+          title: "🥶 Low temperature alarm"
+          message: >
+            {{ state_attr('sensor.temperatures_below_4c', 'count') }} sensor(s)
+            below 4 °C:
+            {{ state_attr('sensor.temperatures_below_4c', 'detail') }}
+          data:
+            priority: 1
+            sound: falling

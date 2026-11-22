@@ -10,3 +10,6 @@ venv/
 secrets.yaml
 apps/secrets.yaml
 *.local.yaml
+
+# Local HA recovery artifact (encrypted full backups, large — not source)
+_recover_backup/
