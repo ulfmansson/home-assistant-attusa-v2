@@ -21,6 +21,7 @@ from datetime import datetime
 from appdaemon.plugins.hass.hassapi import Hass
 
 from energyopt.lib.ha import HAAdapter
+from energyopt.lib.pool import pump_speed
 from energyopt.lib.price_schedule import (
     PriceSlot,
     cheapest_for_duration,
@@ -112,8 +113,12 @@ class PoolPump(EnergyOptApp):
         self.default_speed: str = self.args.get("default_speed", "low")
         self.interlock: str | None = self.args.get("interlock_entity")  # switch.filter_pump
         self.chlorinator: str | None = self.args.get("chlorinator_entity")  # switch.production
+        # While "Borta" (away) is on, hold the lowest speed (no solar boost).
+        self.away_boolean: str | None = self.args.get("away_boolean", "input_boolean.away")
         self.status_key = "pool_pump"
         super().initialize()
+        if self.away_boolean:
+            self.listen_state(lambda *a, **k: self.recompute(), self.away_boolean)
 
     def recompute(self) -> None:
         if self.disabled():
@@ -132,16 +137,18 @@ class PoolPump(EnergyOptApp):
             self.ha.get_float(self.house_entity, 0.0) or 0.0,
             self.surplus_threshold_w,
         )
-        speed = self.solar_speed if (run_now and surplus) else self.default_speed
+        away = self.ha.is_on(self.away_boolean) if self.away_boolean else False
+        speed = pump_speed(surplus, self.default_speed, self.solar_speed, away)
 
         self.publish_status(
             "running" if run_now else "blocked_price",
             blocked_price=not run_now,
             speed=speed if run_now else None,
+            away=away,
             scheduled_hours=[s.start.hour for s in scheduled],
         )
         self.log(
-            f"PoolPump: run_now={run_now} surplus={surplus} -> "
+            f"PoolPump: run_now={run_now} surplus={surplus} away={away} -> "
             f"{'ON@' + speed if run_now else 'OFF'} "
             f"(scheduled {[s.start.hour for s in scheduled]})"
         )
@@ -165,12 +172,19 @@ class HotWaterBoost(EnergyOptApp):
         self.boost_option: str = self.args.get("boost_option", "on")
         self.idle_option: str = self.args.get("idle_option", "off")
         self.boost_hours: int = int(self.args.get("boost_hours", 1))
+        # While away ("borta") there is no demand — never boost hot water.
+        self.away_boolean: str | None = self.args.get("away_boolean")
         self.status_key = "hot_water"
         super().initialize()
 
     def recompute(self) -> None:
         if self.disabled():
             self.publish_status("override", False)
+            return
+        if self.away_boolean and self.ha.is_on(self.away_boolean):
+            self.publish_status("away", blocked_price=False)
+            self.log(f"HotWaterBoost: away -> no boost {self.boost_select}={self.idle_option}")
+            self.ha.select_option(self.boost_select, self.idle_option)
             return
         curve = self.price_curve()
         if not curve:

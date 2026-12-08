@@ -1,8 +1,9 @@
 # AppDaemon app registry for the energy-cost optimizer.
 # Deploy to /addon_configs/a0d7b954_appdaemon/apps/ (this whole `apps/` dir).
 #
-# SAFETY: every actuating app is dry_run: true — it logs intended actions and
-# commands NOTHING until you flip it to false after reviewing the AppDaemon log.
+# SAFETY: an app with dry_run: true logs intended actions and commands NOTHING
+# until you flip it to false after reviewing the AppDaemon log. LIVE (dry_run:
+# false): pool_pump, away_heat. Still dry-run: hot_water, pool_heat.
 #
 # Lines marked CONFIRM need a real value before going live.
 
@@ -32,12 +33,13 @@ price_publisher:
 pool_pump:
   module: energyopt.heat_pool
   class: PoolPump
-  dry_run: true
+  dry_run: false
   required_hours: 8                # daily turnover hours (CONFIRM for your pool)
   interlock_entity: switch.filter_pump
   chlorinator_entity: switch.production
   default_speed: low
   solar_speed: high
+  away_boolean: input_boolean.away  # "Borta": hold lowest speed, skip solar boost
   speeds:                          # CONFIRM relay -> speed mapping for the Quinto
     low: switch.relay_switch_quinto_2
     high: switch.relay_switch_quinto_3
@@ -52,7 +54,7 @@ pool_pump:
 away_heat:
   module: energyopt.away_heat
   class: AwayHeat
-  dry_run: true
+  dry_run: false
   away_boolean: input_boolean.away          # "Borta" toggle
   floor_setpoint: 13                         # never below this °C
   ceiling_setpoint: 17                       # bank cheap/solar heat up to this °C
@@ -88,6 +90,7 @@ hot_water:
   boost_option: "on"               # CONFIRM the select's real option names
   idle_option: "off"
   boost_hours: 2
+  away_boolean: input_boolean.away   # "Borta" -> never boost hot water
   override_boolean: input_boolean.energyopt_hot_water_override
   price_entity: sensor.energyopt_import_price
 

@@ -13,3 +13,6 @@ apps/secrets.yaml
 
 # Local HA recovery artifact (encrypted full backups, large — not source)
 _recover_backup/
+
+# One-off local setup helper (Eufy camera onboarding wizard — not source)
+eufy-setup-wizard.sh
